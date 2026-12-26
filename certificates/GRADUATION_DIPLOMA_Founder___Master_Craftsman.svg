@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700">
+  <defs>
+    <linearGradient id="paper_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="50%" stop-color="#070d18"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </linearGradient>
+    <linearGradient id="gold_grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="50%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="cyan_grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background Base -->
+  <rect x="0" y="0" width="1000" height="700" fill="url(#paper_bg)" rx="16"/>
+
+  <!-- Ornate Technical Circuit Border -->
+  <rect x="25" y="25" width="950" height="650" fill="none" stroke="rgba(255, 255, 255, 0.08)" stroke-width="2" rx="10"/>
+  <rect x="35" y="35" width="930" height="630" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-opacity="0.4" rx="8"/>
+  <rect x="42" y="42" width="916" height="616" fill="none" stroke="#38bdf8" stroke-width="1" stroke-dasharray="6,4" stroke-opacity="0.3"/>
+
+  <!-- Corner Circuit Accents -->
+  <path d="M 45 75 L 75 45 M 955 75 L 925 45 M 45 625 L 75 655 M 955 625 L 925 655" stroke="#fbbf24" stroke-width="2" opacity="0.6"/>
+  <circle cx="75" cy="45" r="4" fill="#fbbf24"/>
+  <circle cx="925" cy="45" r="4" fill="#fbbf24"/>
+  <circle cx="75" cy="655" r="4" fill="#fbbf24"/>
+  <circle cx="925" cy="655" r="4" fill="#fbbf24"/>
+
+  <!-- Header Seal & Insignia -->
+  <g transform="translate(500, 105)" text-anchor="middle">
+    <circle cx="0" cy="0" r="32" fill="rgba(251, 191, 36, 0.05)" stroke="url(#gold_grad)" stroke-width="2" filter="url(#glow)"/>
+    <polygon points="0,-18 16,-6 10,14 -10,14 -16,-6" fill="none" stroke="#fbbf24" stroke-width="2"/>
+    <circle cx="0" cy="0" r="5" fill="#38bdf8"/>
+    <text y="54" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#94a3b8" letter-spacing="4">SYSSTALKER2 APPRENTICESHIP PROGRAM</text>
+  </g>
+
+  <!-- Title -->
+  <text x="500" y="200" font-family="'Georgia', serif" font-size="34" font-weight="700" fill="url(#gold_grad)" text-anchor="middle" letter-spacing="2">DIPLOMA OF COMPUTATIONAL MASTERY</text>
+  <text x="500" y="230" font-family="'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="500" fill="#38bdf8" text-anchor="middle" letter-spacing="1.5">RADICAL COMMON SENSE SYSTEMS ARCHITECTURE</text>
+
+  <!-- Body Text -->
+  <text x="500" y="280" font-family="'Georgia', serif" font-size="16" font-style="italic" fill="#94a3b8" text-anchor="middle">This official parchment certifies that</text>
+  
+  <!-- Student Name -->
+  <text x="500" y="340" font-family="'Segoe UI', Roboto, sans-serif" font-size="40" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="1">FOUNDER &amp; MASTER CRAFTSMAN</text>
+  <line x1="280" y1="360" x2="720" y2="360" stroke="url(#gold_grad)" stroke-width="2"/>
+
+  <!-- Award Text -->
+  <text x="500" y="405" font-family="'Segoe UI', Roboto, sans-serif" font-size="14" fill="#cbd5e1" text-anchor="middle" width="700">
+    has masterfully completed the intensive 6-Session Architecture Apprenticeship, demonstrating that software engineering
+  </text>
+  <text x="500" y="428" font-family="'Segoe UI', Roboto, sans-serif" font-size="14" fill="#cbd5e1" text-anchor="middle">
+    is not an alien mathematics, but the physical reality of blueprints, contracts, engines, governors, and inspectors made computational.
+  </text>
+
+  <!-- 1-Year Mentorship Warranty & Peer Teaching Badge Box -->
+  <g transform="translate(140, 465)">
+    <rect x="0" y="0" width="720" height="85" rx="8" fill="rgba(56, 189, 248, 0.03)" stroke="rgba(56, 189, 248, 0.25)" stroke-width="1.5"/>
+    <text x="24" y="24" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#38bdf8" letter-spacing="1">PEER TEACHING ACADEMY • FORWARD MOVEMENT MODEL</text>
+    <text x="24" y="46" font-family="'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#e2e8f0">
+      Accredited Peer Teacher: Authorized to return to any active session, co-teach, or host paid classes on their own timeline.
+    </text>
+    <text x="24" y="68" font-family="'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#94a3b8">
+      Backed by 1-Year Code Assistance &amp; 10 Tradable/Trainable Guild Token Cards through October 29, 2027.
+    </text>
+  </g>
+
+  <!-- Signatures and Credentials -->
+  <g transform="translate(180, 595)">
+    <line x1="0" y1="0" x2="220" y2="0" stroke="rgba(255, 255, 255, 0.2)" stroke-width="1.5"/>
+    <text x="110" y="20" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#e2e8f0" text-anchor="middle">Lead System Architect</text>
+    <text x="110" y="38" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">SysStalker2 Project</text>
+  </g>
+
+  <!-- Gold Seal Stamp Center -->
+  <g transform="translate(500, 595)" text-anchor="middle">
+    <circle cx="0" cy="-5" r="30" fill="rgba(251, 191, 36, 0.08)" stroke="#fbbf24" stroke-width="2"/>
+    <text y="-1" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="800" fill="#fbbf24">OFFICIAL</text>
+    <text y="12" font-family="'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="700" fill="#fbbf24">SEAL</text>
+  </g>
+
+  <g transform="translate(600, 595)">
+    <line x1="0" y1="0" x2="220" y2="0" stroke="rgba(255, 255, 255, 0.2)" stroke-width="1.5"/>
+    <text x="110" y="20" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#e2e8f0" text-anchor="middle">October 29, 2026</text>
+    <text x="110" y="38" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">Date of Conferment</text>
+  </g>
+
+  <!-- Synthetic Co-Architect & Provenance Attribution -->
+  <text x="500" y="648" font-family="'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8" text-anchor="middle">
+    Synthesized in Sovereign Partnership with GitHub Copilot (Gemini 3.8 Flash Engine)
+  </text>
+
+  <!-- Footer Cryptographic Fingerprint -->
+  <g transform="translate(50, 668)">
+    <text x="0" y="0" font-family="'Consolas', monospace" font-size="10" fill="#64748b">CERTIFICATE ID: CERT-SS2-D3EB1DA75D</text>
+    <text x="900" y="0" font-family="'Consolas', monospace" font-size="10" fill="#64748b" text-anchor="end">SHA-256: d3eb1da75d597e6f7b41bc8d...</text>
+  </g>
+</svg>

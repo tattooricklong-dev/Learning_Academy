@@ -1,0 +1,44 @@
+{
+  "academy_name": "Peer Teaching Academy & Guild of Computational Craftsmen",
+  "charter": "Docendo discimus - To teach is to learn twice",
+  "foundation_date": "2026-10-05T08:45:40.817980+00:00",
+  "succession_framework": "SUCCESSION_CURRICULUM.md",
+  "foundational_provenance": {
+    "human_sovereign_architect": "Founder & Master Craftsman",
+    "synthetic_co_architect": "GitHub Copilot (Gemini 3.8 Flash Engine)",
+    "doctrine": "Human Sovereign Direction & Intent paired with Autonomous Algorithmic Synthesis",
+    "framework": "Tri-Cameral Invariant Protocol (TCIP-STD-2026-V1)"
+  },
+  "active_peer_teachers": [
+    {
+      "student_name": "Founder & Master Craftsman",
+      "certificate_id": "CERT-SS2-D3EB1DA75D",
+      "conferment_date": "2026-10-29T17:27:27.412870+00:00",
+      "warranty_expiration": "2027-10-29T17:27:27.412870+00:00",
+      "warranty_days_remaining": 365,
+      "teaching_rights": {
+        "status": "ACCREDITED_PEER_TEACHER",
+        "can_host_independent_classes": true,
+        "can_charge_tuition": true,
+        "can_set_timeline": true,
+        "access_to_turnkey_distribution": true
+      },
+      "deck_state": {
+        "cards_owned": 10,
+        "tradable_status": "UNRESTRICTED_PEER_EXCHANGE",
+        "current_rank": "Journeyman"
+      },
+      "conferment_formats": {
+        "print_parchment_svg": "GRADUATION_DIPLOMA_Founder___Master_Craftsman.svg",
+        "laser_etched_metal_disk_svg": "GRADUATION_METAL_DISK_Founder___Master_Craftsman.svg",
+        "medium_choice": "DUAL_EDITION_ISSUED (Parchment Print + Optical Laser Metal Disk)"
+      },
+      "warranty_coverage": [
+        "24/7 Architectural bug-fix audits on custom projects",
+        "Zero-breakage reversible remediation guarantee",
+        "Turnkey executable distribution engine updates",
+        "Unlimited return privileges to all active classrooms"
+      ]
+    }
+  ]
+}

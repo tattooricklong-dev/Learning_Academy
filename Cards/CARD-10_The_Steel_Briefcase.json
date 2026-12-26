@@ -1,0 +1,32 @@
+{
+  "id": "CARD-10",
+  "name": "The Steel Briefcase",
+  "category": "PACKAGING",
+  "milestone": "PackThePACK",
+  "trade_twin": "The heavy-duty molded tool chest bolted to the bed of your work truck",
+  "tagline": "Everything you need to run the job, in one self-contained unit.",
+  "ability": "Self-Extracting Capsule: Bundles 59 files in pure base64+zlib with 100% SHA-256 self-verification.",
+  "rarity": "LEGENDARY",
+  "color_primary": "#f59e0b",
+  "color_accent": "#d97706",
+  "owner": "Founder & Master Craftsman",
+  "cert_id": "CERT-SS2-DEFAULT",
+  "mint_date": "2026-10-29T17:30:16.087798+00:00",
+  "level": 1,
+  "xp": 0,
+  "stats": {
+    "str": 32,
+    "agi": 18,
+    "int": 22
+  },
+  "training_history": [],
+  "lineage": [
+    {
+      "action": "MINT",
+      "timestamp": "2026-10-29T17:30:16.087798+00:00",
+      "owner": "Founder & Master Craftsman",
+      "note": "Initial issue at Apprenticeship Graduation under CERT-SS2-DEFAULT"
+    }
+  ],
+  "hash": "5e1b9a0dedf5c3f40c4b3d58ce41479b55c46af150efc5fd1a30353dcc4be37f"
+}

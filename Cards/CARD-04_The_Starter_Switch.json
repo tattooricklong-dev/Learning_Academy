@@ -1,0 +1,32 @@
+{
+  "id": "CARD-04",
+  "name": "The Starter Switch",
+  "category": "BOOTSTRAP",
+  "milestone": "BashTheBASH",
+  "trade_twin": "The ignition key and fuse box with spring-loaded breaker switches",
+  "tagline": "If a fuse blows, catch the spark before it burns the shop down.",
+  "ability": "POSIX Trap Shield: Intercepts EXIT and ERR signals, gracefully releasing file locks and wait-handles.",
+  "rarity": "UNCOMMON",
+  "color_primary": "#22c55e",
+  "color_accent": "#16a34a",
+  "owner": "Founder & Master Craftsman",
+  "cert_id": "CERT-SS2-DEFAULT",
+  "mint_date": "2026-10-29T17:30:16.087798+00:00",
+  "level": 1,
+  "xp": 0,
+  "stats": {
+    "str": 24,
+    "agi": 18,
+    "int": 14
+  },
+  "training_history": [],
+  "lineage": [
+    {
+      "action": "MINT",
+      "timestamp": "2026-10-29T17:30:16.087798+00:00",
+      "owner": "Founder & Master Craftsman",
+      "note": "Initial issue at Apprenticeship Graduation under CERT-SS2-DEFAULT"
+    }
+  ],
+  "hash": "7c72045373c0730e98ac70e05314473e77a799e0123a1f6dc354c3ab3c900d31"
+}

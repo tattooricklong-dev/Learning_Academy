@@ -1,0 +1,32 @@
+{
+  "id": "CARD-02",
+  "name": "The Nutrition Label",
+  "category": "SPEC_CONTRACT",
+  "milestone": "JsonTheJSON",
+  "trade_twin": "The standardized facts and ingredient sheet stamped on the back of the can",
+  "tagline": "A contract machines can read without guessing.",
+  "ability": "Strict Validation: Prevents ambiguous types and schema rot across process boundaries.",
+  "rarity": "COMMON",
+  "color_primary": "#a855f7",
+  "color_accent": "#7c3aed",
+  "owner": "Founder & Master Craftsman",
+  "cert_id": "CERT-SS2-DEFAULT",
+  "mint_date": "2026-10-29T17:30:16.087798+00:00",
+  "level": 1,
+  "xp": 0,
+  "stats": {
+    "str": 22,
+    "agi": 12,
+    "int": 18
+  },
+  "training_history": [],
+  "lineage": [
+    {
+      "action": "MINT",
+      "timestamp": "2026-10-29T17:30:16.087798+00:00",
+      "owner": "Founder & Master Craftsman",
+      "note": "Initial issue at Apprenticeship Graduation under CERT-SS2-DEFAULT"
+    }
+  ],
+  "hash": "b31a9f37f5c02b2464d6b4a6eac2a3d1c4480ecd85bb7c0d534971ce4b9f9c5b"
+}

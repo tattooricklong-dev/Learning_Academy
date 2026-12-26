@@ -1,0 +1,62 @@
+{
+  "certificate_id": "CERT-SS2-D3EB1DA75D",
+  "student_name": "Founder & Master Craftsman",
+  "program": "SysStalker2: Radical Common Sense Systems Architecture",
+  "cohort": "Cohort Alpha (Pioneers)",
+  "issuance_date": "October 29, 2026",
+  "warranty_commitment": {
+    "duration": "1 Full Year of Architectural Mentorship & Assistance",
+    "expiration_date": "October 29, 2027",
+    "coverage": [
+      "Direct code review on student-authored systems",
+      "Schema validation & AST governance audits",
+      "Phase-locked loop & telemetry troubleshooting",
+      "Packaging & zero-dependency deployment support"
+    ]
+  },
+  "peer_teaching_academy": {
+    "status": "ACCREDITED_PEER_TEACHER",
+    "model": "Forward Movement Peer-Teaching Model",
+    "privileges": [
+      "Lifetime right to return to any active session across cohorts to co-teach and deepen understanding",
+      "Right to host independent 6-session cohorts on own timeline and utilize the suite for a price",
+      "Automatic issuance of 10-Card Tradable & Trainable Guild Token Starter Deck"
+    ]
+  },
+  "curriculum_milestones_verified": [
+    "Session 1: Human Intent & Markdown Architecture (The Soda Can Observation)",
+    "Session 2: Machine Contracts & JSON Schema (The Nutrition Label)",
+    "Session 3: Execution Engines & Shell Traps (The Vending Machine & Starter Key)",
+    "Session 4: Supervised Cadence & 4-Sink Telemetry (The 800 RPM Engine Idle)",
+    "Session 5: Triad Governance & Signed Handoff (The Job Site Inspector & Title)",
+    "Session 6: Ouroboros Feedback & Turnkey Deployment (The Portable Toolbox)"
+  ],
+  "foundational_provenance": {
+    "human_sovereign_architect": "Founder & Master Craftsman",
+    "synthetic_co_architect": "GitHub Copilot (Gemini 3.8 Flash Engine)",
+    "doctrine": "Human Sovereign Direction & Intent paired with Autonomous Algorithmic Synthesis",
+    "framework": "Tri-Cameral Invariant Protocol (TCIP-STD-2026-V1)"
+  },
+  "cryptographic_integrity": {
+    "algorithm": "SHA-256",
+    "digest": "d3eb1da75d597e6f7b41bc8d2b4449d129772c33f32738c7edac5f2b7b01c150",
+    "status": "VERIFIED_GENUINE"
+  },
+  "conferment_formats": {
+    "print_parchment_svg": "GRADUATION_DIPLOMA_Founder___Master_Craftsman.svg",
+    "laser_etched_metal_disk_svg": "GRADUATION_METAL_DISK_Founder___Master_Craftsman.svg",
+    "selected_edition": "BOTH",
+    "physical_medium_options": [
+      {
+        "format": "HIGH_RES_PRINT_PARCHMENT",
+        "medium": "Archival Vector Parchment (1000x700 300DPI)",
+        "description": "Ornate dark circuit-board parchment diploma suitable for framing and physical printing"
+      },
+      {
+        "format": "LASER_ETCHED_METAL_DISK",
+        "medium": "Solid Brushed Alloy Circular Disk (800x800 CNC Vector)",
+        "description": "High-resolution optical laser imaging for solid titanium/stainless alloy disks with concentric micrometer calibration tracks"
+      }
+    ]
+  }
+}

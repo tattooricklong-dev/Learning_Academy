@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WayStalker / Peer Teaching Academy: Printable 3x5 Air-Gapped Index Cards</title>
+    <style>
+        @page {
+            size: letter portrait;
+            margin: 0.4in;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .screen-banner {
+            width: 100%;
+            max-width: 8in;
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .screen-banner h1 {
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .screen-banner p {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .print-btn {
+            background: #38bdf8;
+            color: #030712;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        /* Printable Sheet: Exactly Letter Size */
+        .page-sheet {
+            width: 7.7in;
+            background: #ffffff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: repeat(3, 3.1in);
+            gap: 0.25in;
+            padding: 0.1in;
+            page-break-after: always;
+        }
+
+        /* Standard 3" x 5" Index Card Frame */
+        .index-card {
+            width: 3.65in;
+            height: 2.95in;
+            border: 1.5px dashed #64748b;
+            border-radius: 6px;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-color: #ffffff;
+            position: relative;
+            background-image: 
+                linear-gradient(rgba(100, 116, 139, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(100, 116, 139, 0.08) 1px, transparent 1px);
+            background-size: 12px 12px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid #0f172a;
+            padding-bottom: 4px;
+        }
+
+        .card-tag {
+            font-size: 9px;
+            font-weight: 900;
+            color: #0f172a;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .card-session {
+            font-size: 8px;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+        }
+
+        .card-title {
+            font-size: 11px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-top: 1px;
+        }
+
+        .card-body {
+            flex-grow: 1;
+            padding-top: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .field-row {
+            display: flex;
+            align-items: center;
+            font-size: 9px;
+            gap: 4px;
+        }
+
+        .field-label {
+            font-weight: 700;
+            color: #334155;
+            min-width: 70px;
+        }
+
+        .field-line {
+            flex-grow: 1;
+            border-bottom: 1px solid #94a3b8;
+            height: 12px;
+        }
+
+        .instruction-hint {
+            font-size: 7.5px;
+            font-style: italic;
+            color: #64748b;
+            line-height: 1.2;
+            background: rgba(241, 245, 249, 0.8);
+            padding: 3px 5px;
+            border-left: 2px solid #38bdf8;
+            border-radius: 2px;
+        }
+
+        .card-footer {
+            border-top: 1px solid #cbd5e1;
+            padding-top: 3px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 7.5px;
+            font-weight: 700;
+            color: #64748b;
+        }
+
+        .crop-mark {
+            position: absolute;
+            font-size: 8px;
+            color: #94a3b8;
+        }
+
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+            .screen-banner {
+                display: none;
+            }
+            .page-sheet {
+                box-shadow: none;
+                margin: 0;
+                padding: 0;
+                width: 100%;
+                gap: 0.2in;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="screen-banner">
+        <div>
+            <h1>AIR-GAPPED FIELD KIT: 3x5 PRINTABLE INDEX CARDS</h1>
+            <p>Peer Teaching Academy • Standard TCIP-STD-2026-V1 • 6-Session Hands-On Protocol</p>
+        </div>
+        <button class="print-btn" onclick="window.print()">🖨️ PRINT 6-CARD SHEET (LETTER / 3x5)</button>
+    </div>
+
+    <div class="page-sheet">
+
+        <!-- CARD 1: BLUEPRINT CARD (M1 - OBSERVATION) -->
+        <div class="index-card">
+            <div class="card-header">
+                <div>
+                    <div class="card-tag">CARD 01 • BLUEPRINT</div>
+                    <div class="card-title">PHYSICAL ARTIFACT OBSERVATION</div>
+                </div>
+                <div class="card-session">SESSION 1</div>
+            </div>
+            <div class="card-body">
+                <div class="instruction-hint">Observe the physical can on the table. Describe truth with zero code syntax.</div>
+                <div class="field-row"><span class="field-label">Object Name:</span><span class="field-line"></span></div>
+                <div class="field-row"><span class="field-label">Material &amp; Gauge:</span><span class="field-line"></span></div>
+                <div class="field-row"><span class="field-label">Height &amp; Diameter:</span><span class="field-line"></span></div>
+                <div class="field-row"><span class="field-label">Fluid Volume:</span><span class="field-line"></span></div>
+                <div class="field-row"><span class="field-label">Tab State:</span><span class="field-line">[ ] SEALED   [ ] OPENED</span></div>
+            </div>
+            <div class="card-footer">
+                <span>STUDENT OBSERVER: _________________</span>
+                <span>SHA-256 ID: #OBS-01</span>
+            </div>
+        </div>
+
+        <!-- CARD 2: CONTRACT CARD (M2 - JSON SCHEMA) -->
+        <div class="index-card">
+            <div class="card-header">
+                <div>
+                    <div class="card-tag">CARD 02 • SPEC CONTRACT</div>
+                    <div class="card-title">STANDARDIZED NUTRITION LABEL</div>
+                </div>
+                <div class="card-session">SESSION 2</div>
+            </div>
+            <div class="card-body">
+                <div class="instruction-hint">Key/Value pairs. Quotes around strings, numbers bare, booleans raw.</div>
+                <div class="field-row"><span class="field-label">"material":</span><span class="field-line">"aluminum"</span></div>
+                <div class="field-row"><span class="field-label">"height_mm":</span><span class="field-line"></span></div>
+                <div class="field-row"><span class="field-label">"volume_ml":</span><span class="field-line"></span></div>
+                <div class="field-row"><span class="field-label">"is_opened":</span><span class="field-line">false</span></div>
+                <div class="field-row"><span class="field-label">"temp_f":</span><span class="field-line"></span></div>
+            </div>
+            <div class="card-footer">
+                <span>COMMA/TYPE AUDIT: [ ] PASS  [ ] FAIL</span>
+                <span>SCHEMA: draft-07</span>
+            </div>
+        </div>
+
+        <!-- CARD 3: ENGINE EXECUTION CARD (M3 - HUMAN CPU) -->
+        <div class="index-card">
+            <div class="card-header">
+                <div>
+                    <div class="card-tag">CARD 03 • MOTOR ENGINE</div>
+                    <div class="card-title">HUMAN INTERPRETER RECIPE</div>
+                </div>
+                <div class="card-session">SESSION 3</div>
+            </div>
+            <div class="card-body">
+                <div class="instruction-hint">Execute 5 steps in order. Place finger on active instruction; touch object.</div>
+                <div class="field-row"><span class="field-label">1. READ:</span><span class="field-line">Inspect Card 01 Tab State</span></div>
+                <div class="field-row"><span class="field-label">2. CHECK:</span><span class="field-line">IF is_opened == true THEN HALT "Already Open"</span></div>
+                <div class="field-row"><span class="field-label">3. ACT:</span><span class="field-line">Physically pull tab -> SET is_opened = true</span></div>
+                <div class="field-row"><span class="field-label">4. FLOW:</span><span class="field-line">Decrement volume_ml BY 50 ml</span></div>
+                <div class="field-row"><span class="field-label">5. EMIT:</span><span class="field-line">RETURN Status = 0 (SUCCESS)</span></div>
+            </div>
+            <div class="card-footer">
+                <span>CPU OPERATOR: _________________</span>
+                <span>STATE: DETERMINISTIC</span>
+            </div>
+        </div>
+
+        <!-- CARD 4: CADENCE & TELEMETRY CARD (M4 - GOVERNOR & LOG) -->
+        <div class="index-card">
+            <div class="card-header">
+                <div>
+                    <div class="card-tag">CARD 04 • GOVERNOR &amp; LOG</div>
+                    <div class="card-title">1 Hz MONOTONIC RECEIPT TAPE</div>
+                </div>
+                <div class="card-session">SESSION 4</div>
+            </div>
+            <div class="card-body">
+                <div class="instruction-hint">On every table tap (1 sec), record one telemetry heartbeat entry.</div>
+                <div class="field-row"><span class="field-label">[TICK 01]</span><span class="field-line">TEMP: _____°F | PRESS: _____ PSI | OK</span></div>
+                <div class="field-row"><span class="field-label">[TICK 02]</span><span class="field-line">TEMP: _____°F | PRESS: _____ PSI | OK</span></div>
+                <div class="field-row"><span class="field-label">[TICK 03]</span><span class="field-line">TEMP: _____°F | PRESS: _____ PSI | OK</span></div>
+                <div class="field-row"><span class="field-label">[TICK 04]</span><span class="field-line">EVENT: [ ] SHAKE CAN -> PRESS SPIKE!</span></div>
+                <div class="field-row"><span class="field-label">[TICK 05]</span><span class="field-line">ALERT: [ ] OVERPRESSURE VALVE VENT</span></div>
+            </div>
+            <div class="card-footer">
+                <span>CADENCE: 1.000 Hz (0.0 us JITTER)</span>
+                <span>CPU: &lt; 1% FLOOR</span>
+            </div>
+        </div>
+
+        <!-- CARD 5: TCIP RED-PEN AUDIT CARD (M5 - TRIAD GOVERNANCE) -->
+        <div class="index-card" style="border: 1.5px dashed #ef4444;">
+            <div class="card-header" style="border-bottom-color: #ef4444;">
+                <div>
+                    <div class="card-tag" style="color: #ef4444;">CARD 05 • TCIP AUDIT</div>
+                    <div class="card-title">INDEPENDENT TRIAD RUBRIC</div>
+                </div>
+                <div class="card-session">SESSION 5</div>
+            </div>
+            <div class="card-body">
+                <div class="instruction-hint" style="border-left-color: #ef4444;">Red ink only. Separation of Invariant Enforcement: No self-audit.</div>
+                <div class="field-row"><span class="field-label">I. ARCHITECT:</span><span class="field-line">[ ] PASS  [ ] FAIL - Form &amp; Schema Valid</span></div>
+                <div class="field-row"><span class="field-label">II. SHADOW:</span><span class="field-line">[ ] PASS  [ ] FAIL - Fuzz &amp; Drop Test Survived</span></div>
+                <div class="field-row"><span class="field-label">III. ARBITER:</span><span class="field-line">[ ] PASS  [ ] FAIL - Time/Resource Ceilings Met</span></div>
+                <div class="field-row"><span class="field-label">CONSENSUS:</span><span class="field-line">[ ] UNANIMOUS SANCTION  [ ] HOLDING BASELINE</span></div>
+            </div>
+            <div class="card-footer" style="color: #ef4444;">
+                <span>AUDITOR RED SIGNATURE: _______________</span>
+                <span>TCIP-STD-2026-V1</span>
+            </div>
+        </div>
+
+        <!-- CARD 6: MANILA PACKING SLIP & CRATE SEAL (M6 - PACK & CONVEYANCE) -->
+        <div class="index-card">
+            <div class="card-header">
+                <div>
+                    <div class="card-tag">CARD 06 • CONVEYANCE</div>
+                    <div class="card-title">MANILA CRATE PACKING SLIP</div>
+                </div>
+                <div class="card-session">SESSION 6</div>
+            </div>
+            <div class="card-body">
+                <div class="instruction-hint">Pack Cards 1-5 into 6x9 manila envelope. Affix seal over clasp.</div>
+                <div class="field-row"><span class="field-label">Crate ID:</span><span class="field-line">CRATE-SS2-____________________</span></div>
+                <div class="field-row"><span class="field-label">Contents:</span><span class="field-line">5 Verified Physical Cards Encapsulated</span></div>
+                <div class="field-row"><span class="field-label">1-Yr Warranty:</span><span class="field-line">ACTIVE (365 Days to Oct 05, 2027)</span></div>
+                <div class="field-row"><span class="field-label">Franchise Right:</span><span class="field-line">Accredited Peer Teacher (Own Timeline)</span></div>
+            </div>
+            <div class="card-footer">
+                <span>MASTER CRAFTSMAN: _________________</span>
+                <span>SEAL: 100% SHA-256</span>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

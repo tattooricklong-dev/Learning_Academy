@@ -1,0 +1,32 @@
+{
+  "id": "CARD-07",
+  "name": "The City Inspector",
+  "category": "GOVERNANCE",
+  "milestone": "AuditTheAUDIT",
+  "trade_twin": "The building inspector walking the site with a level and a codebook",
+  "tagline": "No walls get closed until the wiring passes inspection.",
+  "ability": "TCIP Sanction: Enforces the Tri-Cameral Invariant Protocol (Architect, Shadowsmith, Arbiter) with zero self-audit bias.",
+  "rarity": "EPIC",
+  "color_primary": "#ef4444",
+  "color_accent": "#dc2626",
+  "owner": "Founder & Master Craftsman",
+  "cert_id": "CERT-SS2-DEFAULT",
+  "mint_date": "2026-10-29T17:30:16.087798+00:00",
+  "level": 1,
+  "xp": 0,
+  "stats": {
+    "str": 30,
+    "agi": 14,
+    "int": 24
+  },
+  "training_history": [],
+  "lineage": [
+    {
+      "action": "MINT",
+      "timestamp": "2026-10-29T17:30:16.087798+00:00",
+      "owner": "Founder & Master Craftsman",
+      "note": "Initial issue at Apprenticeship Graduation under CERT-SS2-DEFAULT"
+    }
+  ],
+  "hash": "ed1553c9aba89b36e32f4a2208665d15261937468f74597be372d67ca4c7f6e1"
+}

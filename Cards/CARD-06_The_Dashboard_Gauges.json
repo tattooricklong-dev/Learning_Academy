@@ -1,0 +1,32 @@
+{
+  "id": "CARD-06",
+  "name": "The Dashboard Gauges",
+  "category": "OBSERVABILITY",
+  "milestone": "LogTheLOG",
+  "trade_twin": "The oil pressure needle, tachometer, and black-box flight recorder",
+  "tagline": "Real tradespeople watch gauges, not hopeful guesses.",
+  "ability": "Quad-Sink Telemetry: Simultaneous non-blocking emission to STDOUT, rotating file, JSONL, and RAM.",
+  "rarity": "RARE",
+  "color_primary": "#f97316",
+  "color_accent": "#ea580c",
+  "owner": "Founder & Master Craftsman",
+  "cert_id": "CERT-SS2-DEFAULT",
+  "mint_date": "2026-10-29T17:30:16.087798+00:00",
+  "level": 1,
+  "xp": 0,
+  "stats": {
+    "str": 14,
+    "agi": 20,
+    "int": 28
+  },
+  "training_history": [],
+  "lineage": [
+    {
+      "action": "MINT",
+      "timestamp": "2026-10-29T17:30:16.087798+00:00",
+      "owner": "Founder & Master Craftsman",
+      "note": "Initial issue at Apprenticeship Graduation under CERT-SS2-DEFAULT"
+    }
+  ],
+  "hash": "37125dca11dc3b64b933a23a217b549be95c365e9ac457f908f699e94968b2a8"
+}

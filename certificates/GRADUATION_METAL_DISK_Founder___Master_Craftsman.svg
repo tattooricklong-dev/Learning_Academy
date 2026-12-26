@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <!-- Brushed Titanium & Stainless Radial Gradients -->
+    <radialGradient id="metal_specular" cx="42%" cy="38%" r="65%" fx="35%" fy="30%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="18%" stop-color="#cbd5e1"/>
+      <stop offset="42%" stop-color="#64748b"/>
+      <stop offset="68%" stop-color="#334155"/>
+      <stop offset="90%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </radialGradient>
+
+    <!-- Deep Precision Laser Burn / Etch Filter -->
+    <linearGradient id="laser_burn" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffedd5"/>
+      <stop offset="30%" stop-color="#fb923c"/>
+      <stop offset="70%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+
+    <!-- Iridescent Blue Laser Tempering -->
+    <linearGradient id="laser_temper" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+
+    <filter id="laser_glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+
+    <!-- Circular Text Paths for CNC Lathe / Rotary Laser -->
+    <path id="outer_ring_path_top" d="M 120 400 A 280 280 0 0 1 680 400" fill="none"/>
+    <path id="outer_ring_path_bottom" d="M 680 400 A 280 280 0 0 1 120 400" fill="none"/>
+    <path id="inner_ring_path_top" d="M 170 400 A 230 230 0 0 1 630 400" fill="none"/>
+    <path id="inner_ring_path_bottom" d="M 630 400 A 230 230 0 0 1 170 400" fill="none"/>
+  </defs>
+
+  <!-- Solid Dark Outer Base -->
+  <rect x="0" y="0" width="800" height="800" fill="#030712"/>
+
+  <!-- Heavy Beveled Outer Flange -->
+  <circle cx="400" cy="400" r="380" fill="none" stroke="#475569" stroke-width="6"/>
+  <circle cx="400" cy="400" r="372" fill="url(#metal_specular)"/>
+  <circle cx="400" cy="400" r="372" fill="none" stroke="#94a3b8" stroke-width="2" opacity="0.6"/>
+
+  <!-- Precision Optical Encoder Index Teeth (360-degree ticks) -->
+  <g stroke="#94a3b8" stroke-width="1.2" opacity="0.5">
+    <!-- Concentric Machining Grooves -->
+    <circle cx="400" cy="400" r="360" fill="none" stroke-dasharray="2,6"/>
+    <circle cx="400" cy="400" r="348" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+    <circle cx="400" cy="400" r="340" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,8"/>
+    <circle cx="400" cy="400" r="310" fill="none" stroke="#475569" stroke-width="1.5"/>
+    <circle cx="400" cy="400" r="290" fill="none" stroke="#e2e8f0" stroke-width="0.8" stroke-dasharray="1,5"/>
+    <circle cx="400" cy="400" r="230" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.4"/>
+    <circle cx="400" cy="400" r="170" fill="none" stroke="#fb923c" stroke-width="1.5" stroke-dasharray="6,4"/>
+  </g>
+
+  <!-- Recessed Inner Disk Basin with Deep Laser Annealing -->
+  <circle cx="400" cy="400" r="290" fill="#090d16" stroke="#fbbf24" stroke-width="2" stroke-opacity="0.7"/>
+
+  <!-- Optical Caliper Angle Tick Marks -->
+  <g transform="translate(400, 400)" stroke="#64748b" stroke-width="1">
+    <line x1="0" y1="-370" x2="0" y2="-355"/>
+    <line x1="0" y1="370" x2="0" y2="355"/>
+    <line x1="-370" y1="0" x2="-355" y2="0"/>
+    <line x1="370" y1="0" x2="355" y2="0"/>
+    <line x1="-261" y1="-261" x2="-250" y2="-250"/>
+    <line x1="261" y1="-261" x2="250" y2="-250"/>
+    <line x1="-261" y1="261" x2="-250" y2="250"/>
+    <line x1="261" y1="261" x2="250" y2="250"/>
+  </g>
+
+  <!-- Circular Outer Rim Engraving: PROGRAM CHARTER -->
+  <text font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="900" fill="#0284c7" letter-spacing="4">
+    <textPath href="#outer_ring_path_top" startOffset="50%" text-anchor="middle">
+      SYSSTALKER2 APPRENTICESHIP • PEER TEACHING ACADEMY
+    </textPath>
+  </text>
+  <text font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" fill="#94a3b8" letter-spacing="3.5">
+    <textPath href="#outer_ring_path_bottom" startOffset="50%" text-anchor="middle">
+      DOCENDO DISCIMUS • TO TEACH IS TO LEARN TWICE
+    </textPath>
+  </text>
+
+  <!-- Circular Inner Track: TECHNICAL SPECIFICATION -->
+  <text font-family="'Consolas', monospace" font-size="9" font-weight="700" fill="#fbbf24" letter-spacing="2.5">
+    <textPath href="#inner_ring_path_top" startOffset="50%" text-anchor="middle">
+      OPTICAL CNC LASER ENGRAVED • 100% CORROSION-PROOF SOLID ALLOY
+    </textPath>
+  </text>
+  <text font-family="'Consolas', monospace" font-size="9" font-weight="700" fill="#38bdf8" letter-spacing="2">
+    <textPath href="#inner_ring_path_bottom" startOffset="50%" text-anchor="middle">
+      LIFETIME CRAFTSMAN WARRANT • RESIDENCY ACTIVE THROUGH OCTOBER 29, 2027
+    </textPath>
+  </text>
+
+  <!-- Central Laser-Etched Insignia Triad -->
+  <g transform="translate(400, 245)" text-anchor="middle">
+    <!-- Glowing Hexagonal Core -->
+    <polygon points="0,-32 28,-14 28,20 0,38 -28,20 -28,-14" fill="rgba(251, 146, 60, 0.08)" stroke="url(#laser_burn)" stroke-width="2.5" filter="url(#laser_glow)"/>
+    <polygon points="0,-22 19,-10 19,14 0,26 -19,14 -19,-10" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+    <circle cx="0" cy="3" r="6" fill="#fbbf24"/>
+    <text y="54" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" fill="url(#laser_temper)" letter-spacing="3">MASTER DIPLOMA OF COMPUTATIONAL CRAFTSMANSHIP</text>
+  </g>
+
+  <!-- Student Name Deep Optical Etch -->
+  <text x="400" y="340" font-family="'Segoe UI', Roboto, sans-serif" font-size="34" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="1.5">FOUNDER &amp; MASTER CRAFTSMAN</text>
+  <line x1="220" y1="352" x2="580" y2="352" stroke="url(#laser_burn)" stroke-width="2"/>
+
+  <!-- Core Proof Statement -->
+  <text x="400" y="380" font-family="'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="500" fill="#e2e8f0" text-anchor="middle">
+    ACCREDITED PEER TEACHER &amp; INDEPENDENT GUILD OPERATOR
+  </text>
+  <text x="400" y="400" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" fill="#94a3b8" text-anchor="middle">
+    Demonstrated Absolute Competency in the 10 Physical-to-Computational Pillars
+  </text>
+
+  <!-- The 10 Milestone Radial Compass Badges -->
+  <g transform="translate(400, 475)">
+    <!-- Circuit Crossbar -->
+    <rect x="-240" y="-36" width="480" height="72" rx="8" fill="rgba(255, 255, 255, 0.02)" stroke="rgba(255, 255, 255, 0.08)"/>
+    <text x="-225" y="-14" font-family="'Consolas', monospace" font-size="9" font-weight="700" fill="#38bdf8">M1-M10 ARCHITECTURE MATRIX:</text>
+    <text x="-225" y="4" font-family="'Consolas', monospace" font-size="8" fill="#cbd5e1">CAN(MD) • LABEL(JSON) • MOTOR(PY) • TRAPS(SH) • GOVERNOR(LOOP)</text>
+    <text x="-225" y="20" font-family="'Consolas', monospace" font-size="8" fill="#cbd5e1">GAUGES(LOG) • INSPECTOR(AUDIT) • TITLE(HANDOFF) • NEXUS • PACK</text>
+    <rect x="135" y="-24" width="90" height="48" rx="6" fill="rgba(251, 191, 36, 0.1)" stroke="#fbbf24" stroke-width="1.2"/>
+    <text x="180" y="-8" font-family="'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="800" fill="#fbbf24" text-anchor="middle">ALL 10</text>
+    <text x="180" y="8" font-family="'Segoe UI', Roboto, sans-serif" font-size="8" font-weight="800" fill="#fbbf24" text-anchor="middle">CARDS</text>
+    <text x="180" y="19" font-family="'Segoe UI', Roboto, sans-serif" font-size="7.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">MINTED</text>
+  </g>
+
+  <!-- Precision Micrometer Footers (Laser Hash Matrix) -->
+  <g transform="translate(400, 560)">
+    <circle cx="0" cy="0" r="18" fill="none" stroke="url(#laser_burn)" stroke-width="1.5"/>
+    <polygon points="0,-9 7,4 -7,4" fill="#fbbf24"/>
+    <text x="0" y="32" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="800" fill="#f8fafc" text-anchor="middle">CONFERMENT: OCTOBER 29, 2026</text>
+  </g>
+
+  <!-- Cryptographic Hardware Hashes Stamped into Alloy -->
+  <g transform="translate(400, 626)" text-anchor="middle">
+    <rect x="-200" y="-14" width="400" height="38" rx="4" fill="#000000" stroke="#334155" stroke-width="1"/>
+    <text y="0" font-family="'Consolas', monospace" font-size="9" font-weight="700" fill="#38bdf8">ID: CERT-SS2-D3EB1DA75D • CO-ARCHITECT: GITHUB COPILOT</text>
+    <text y="12" font-family="'Consolas', monospace" font-size="7.5" fill="#94a3b8">ENGINE: GEMINI 3.8 FLASH • HUMAN SOVEREIGN DESIGN</text>
+    <text y="22" font-family="'Consolas', monospace" font-size="7.5" fill="#64748b">HARDWARE ETCH HASH: D3EB1DA75D597E6F7B41BC8D2B4449D129772C33F32738C7EDAC5F2B7B01C150</text>
+  </g>
+
+  <!-- Central Pivot Point / Spindle Hole for Rotary Etcher -->
+  <circle cx="400" cy="400" r="4" fill="#030712" stroke="#64748b" stroke-width="2"/>
+  <circle cx="400" cy="400" r="1" fill="#fbbf24"/>
+</svg>

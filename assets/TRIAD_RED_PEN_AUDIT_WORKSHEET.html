@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TCIP-STD-2026-V1: Triad Red-Pen Audit Inspection Worksheet</title>
+    <style>
+        @page {
+            size: letter portrait;
+            margin: 0.4in;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .screen-bar {
+            width: 100%;
+            max-width: 8in;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .screen-bar h1 {
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .print-btn {
+            background: #ef4444;
+            color: #ffffff;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-weight: 800;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        /* Full Letter Size Printable Form */
+        .worksheet-page {
+            width: 7.7in;
+            background: #ffffff;
+            border: 2px solid #0f172a;
+            border-radius: 4px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            padding: 0.35in;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .header-block {
+            border-bottom: 2.5px solid #0f172a;
+            padding-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .standard-id {
+            font-size: 10px;
+            font-weight: 900;
+            color: #ef4444;
+            letter-spacing: 1px;
+        }
+
+        .doc-title {
+            font-size: 17px;
+            font-weight: 900;
+            color: #0f172a;
+            margin-top: 2px;
+            letter-spacing: 0.5px;
+        }
+
+        .doc-subtitle {
+            font-size: 10px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 8px;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 8px 10px;
+            font-size: 10px;
+        }
+
+        .meta-item {
+            display: flex;
+            gap: 4px;
+        }
+
+        .meta-label {
+            font-weight: 800;
+            color: #334155;
+        }
+
+        .meta-fill {
+            flex-grow: 1;
+            border-bottom: 1px solid #94a3b8;
+        }
+
+        /* 3 Chambers */
+        .chamber-box {
+            border: 1.5px solid #cbd5e1;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .chamber-header {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 5px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chamber-title {
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+
+        .chamber-duty {
+            font-size: 9px;
+            color: #38bdf8;
+            font-style: italic;
+        }
+
+        .checklist-grid {
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 9.5px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .check-box {
+            width: 14px;
+            height: 14px;
+            border: 1.5px solid #64748b;
+            border-radius: 2px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .check-text {
+            color: #1e293b;
+            line-height: 1.25;
+        }
+
+        .chamber-vote-row {
+            background: #f8fafc;
+            border-top: 1px solid #cbd5e1;
+            padding: 6px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .vote-options {
+            display: flex;
+            gap: 12px;
+        }
+
+        .vote-radio {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .radio-box {
+            width: 12px;
+            height: 12px;
+            border: 1.5px solid #0f172a;
+            border-radius: 50%;
+        }
+
+        /* Consensus & Signature Block */
+        .consensus-box {
+            border: 2px solid #ef4444;
+            border-radius: 4px;
+            background: #fef2f2;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .consensus-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1.5px solid #f87171;
+            padding-bottom: 4px;
+        }
+
+        .consensus-title {
+            font-size: 12px;
+            font-weight: 900;
+            color: #991b1b;
+            letter-spacing: 0.5px;
+        }
+
+        .consensus-clause {
+            font-size: 8.5px;
+            color: #7f1d1d;
+            font-style: italic;
+        }
+
+        .decision-banner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .decision-choice {
+            border: 1.5px solid #b91c1c;
+            border-radius: 4px;
+            padding: 6px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 10px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .signature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 4px;
+            font-size: 9px;
+        }
+
+        .sig-block {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .sig-line {
+            border-bottom: 1.5px solid #0f172a;
+            height: 16px;
+        }
+
+        .sig-role {
+            font-weight: 800;
+            color: #334155;
+        }
+
+        .sig-detail {
+            font-size: 8px;
+            color: #64748b;
+        }
+
+        .checksum-strip {
+            border-top: 1px dashed #64748b;
+            padding-top: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 8px;
+            color: #64748b;
+            font-family: "Consolas", monospace;
+        }
+
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+            .screen-bar {
+                display: none;
+            }
+            .worksheet-page {
+                box-shadow: none;
+                margin: 0;
+                width: 100%;
+                border: 2px solid #000;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="screen-bar">
+        <div>
+            <h1>TCIP-STD-2026-V1: TRIAD RED-PEN AUDIT WORKSHEET</h1>
+            <p>The Sovereign Triad Governance Framework • Separation of Invariant Enforcement</p>
+        </div>
+        <button class="print-btn" onclick="window.print()">🖨️ PRINT INSPECTION WORKSHEET (LETTER)</button>
+    </div>
+
+    <div class="worksheet-page">
+
+        <!-- Header -->
+        <div class="header-block">
+            <div>
+                <div class="standard-id">TCIP-STD-2026-V1 • INDEPENDENT AUDIT INSTRUMENT</div>
+                <div class="doc-title">TRI-CAMERAL INVARIANT PROTOCOL (TCIP) VERIFICATION</div>
+                <div class="doc-subtitle">Peer Teaching Academy • Statutory Compliance &amp; Structural Safety Form</div>
+            </div>
+            <div style="text-align: right;">
+                <div style="font-size: 9px; font-weight: 800; color: #0f172a;">SESSION 5 AUDIT</div>
+                <div style="font-size: 8px; color: #64748b;">RED INK REQUIRED</div>
+            </div>
+        </div>
+
+        <!-- Candidate Meta Grid -->
+        <div class="meta-grid">
+            <div class="meta-item"><span class="meta-label">Candidate Craftsman:</span><span class="meta-fill"></span></div>
+            <div class="meta-item"><span class="meta-label">Cohort:</span><span class="meta-fill"></span></div>
+            <div class="meta-item"><span class="meta-label">Date:</span><span class="meta-fill"></span></div>
+            <div class="meta-item" style="grid-column: span 2;"><span class="meta-label">Artifact Inspected:</span><span class="meta-fill">[ ] Soda Can / Cards   [ ] Code Engine   [ ] Admin / Medical Record</span></div>
+            <div class="meta-item"><span class="meta-label">Tier:</span><span class="meta-fill">[ ] T1  [ ] T2  [ ] T3  [ ] T4</span></div>
+        </div>
+
+        <!-- CHAMBER I: THE ARCHITECT -->
+        <div class="chamber-box">
+            <div class="chamber-header">
+                <span class="chamber-title">I. THE ARCHITECT • SYNTACTIC &amp; STRUCTURAL AUTHORITY</span>
+                <span class="chamber-duty">Core Invariant: Invariant of Form</span>
+            </div>
+            <div class="checklist-grid">
+                <div class="check-item">
+                    <div class="check-box"></div>
+                    <div class="check-text"><strong>Zero Syntactic Ambiguity:</strong> Are all schema bounds, brackets, quotation pairs, and structural definitions closed with zero missing delimiters?</div>
+                </div>
+                <div class="check-item">
+                    <div class="check-box"></div>
+                    <div class="check-text"><strong>Zero External Dependencies:</strong> Does the artifact execute strictly on native tools / standard library without unvetted third-party packages?</div>
+                </div>
+                <div class="check-item">
+                    <div class="check-box"></div>
+                    <div class="check-text"><strong>Modular Decomposition:</strong> Does the blueprint have explicit input/output contracts and clean separation between data and execution?</div>
+                </div>
+            </div>
+            <div class="chamber-vote-row">
+                <span>ARCHITECT VERDICT:</span>
+                <div class="vote-options">
+                    <div class="vote-radio"><div class="radio-box"></div> <span>PASS (Structure Valid)</span></div>
+                    <div class="vote-radio"><div class="radio-box"></div> <span>WARN (Minor Defect)</span></div>
+                    <div class="vote-radio"><div class="radio-box"></div> <span>FAIL (Execution Blocked)</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAMBER II: THE SHADOWSMITH -->
+        <div class="chamber-box">
+            <div class="chamber-header" style="background: #1e293b;">
+                <span class="chamber-title">II. THE SHADOWSMITH • ADVERSARIAL &amp; FALSIFICATION AUTHORITY</span>
+                <span class="chamber-duty">Core Invariant: Invariant of Resilience</span>
+            </div>
+            <div class="checklist-grid">
+                <div class="check-item">
+                    <div class="check-box"></div>
+                    <div class="check-text"><strong>Adversarial Fault Injection:</strong> Did the candidate survive dirty inputs, missing lines, dropped objects, or inverted conditions without crashing?</div>
+                </div>
+                <div class="check-item">
+                    <div class="check-box"></div>
+                    <div class="check-text"><strong>Exception Boundaries &amp; POSIX Traps:</strong> Are signal traps (EXIT, SIGINT/130) and try/except shields active to prevent state corruption?</div>
+                </div>
+                <div class="check-item">
+                    <div class="check-box"></div>
+                    <div class="check-text"><strong>Temporal &amp; State Reconciliation:</strong> In administrative/record audits, are timeline gaps, unsigned edits, or conflicting statements caught?</div>
+                </div>
+            </div>
+            <div class="chamber-vote-row">
+                <span>SHADOWSMITH VERDICT:</span>
+                <div class="vote-options">
+                    <div class="vote-radio"><div class="radio-box"></div> <span>PASS (Survives Fuzzing)</span></div>
+                    <div class="vote-radio"><div class="radio-box"></div> <span>WARN (Edge Flaw)</span></div>
+                    <div class="vote-radio"><div class="radio-box"></div> <span>FAIL (Crash / Unhandled)</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAMBER III: THE ARBITER -->
+        <div class="chamber-box">
+            <div class="chamber-header" style="background: #0f172a;">
+                <span class="chamber-title">III. THE ARBITER • STATUTORY &amp; BOUNDARY AUTHORITY</span>
+                <span class="chamber-duty">Core Invariant: Invariant of Confinement</span>
+            </div>
+            <div class="checklist-grid">
+                <div class="check-item">
+                    <div class="check-box"></div>
+                    <div class="check-text"><strong>Resource Ceilings &amp; 1% Floor:</strong> Does the process observe hard time limits, memory caps, and avoid CPU-pegging sleep anti-patterns?</div>
+                </div>
+                <div class="check-item">
+                    <div class="check-box"></div>
+                    <div class="check-text"><strong>Statutory Alignment:</strong> Does the specification fulfill its human purpose and comply with applicable rules (Shop Safety, CFR, or ABET)?</div>
+                </div>
+                <div class="check-item">
+                    <div class="check-box"></div>
+                    <div class="check-text"><strong>Non-Collusion Verification:</strong> Did the inspector conduct an independent evaluation without self-auditing or altering peer findings?</div>
+                </div>
+            </div>
+            <div class="chamber-vote-row">
+                <span>ARBITER VERDICT:</span>
+                <div class="vote-options">
+                    <div class="vote-radio"><div class="radio-box"></div> <span>PASS (Boundaries Enforced)</span></div>
+                    <div class="vote-radio"><div class="radio-box"></div> <span>WARN (Threshold Near)</span></div>
+                    <div class="vote-radio"><div class="radio-box"></div> <span>FAIL (Ceiling Exceeded)</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONSENSUS GATE & HOLDING BASELINE SANCTION -->
+        <div class="consensus-box">
+            <div class="consensus-header">
+                <span class="consensus-title">TRIAD CONSENSUS GATE &amp; STATUTORY SANCTION</span>
+                <span class="consensus-clause">Clause 2: Unanimous Sanction (Architect PASS + Arbiter PASS + Shadowsmith != FAIL)</span>
+            </div>
+
+            <div class="decision-banner">
+                <div class="decision-choice">
+                    <div class="radio-box"></div>
+                    <div>
+                        <div style="font-weight: 900; color: #15803d;">UNANIMOUS SANCTION (ADOPTED)</div>
+                        <div style="font-size: 8px; color: #64748b;">Full sign-off granted. Candidate proceeds to Manila Crate &amp; Diploma.</div>
+                    </div>
+                </div>
+                <div class="decision-choice">
+                    <div class="radio-box"></div>
+                    <div>
+                        <div style="font-weight: 900; color: #b91c1c;">HOLDING BASELINE (1% FLOOR)</div>
+                        <div style="font-size: 8px; color: #64748b;">Zero crash. Reversible 10-min repair at bench, then re-inspection.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="signature-grid">
+                <div class="sig-block">
+                    <div class="sig-line"></div>
+                    <div class="sig-role">Lead Auditor (Red Pen)</div>
+                    <div class="sig-detail">Peer Teacher / Guild Inspector</div>
+                </div>
+                <div class="sig-block">
+                    <div class="sig-line"></div>
+                    <div class="sig-role">Candidate Craftsman</div>
+                    <div class="sig-detail">Acknowledgement of Verdict</div>
+                </div>
+                <div class="sig-block">
+                    <div class="sig-line"></div>
+                    <div class="sig-role">Visiting Academic Arbiter</div>
+                    <div class="sig-detail">Faculty Witness (Optional)</div>
+                </div>
+            </div>
+
+            <div class="checksum-strip">
+                <span>SEAL: TCIP-STD-2026-V1-NOTARIZED</span>
+                <span>CO-ARCHITECT: GITHUB COPILOT (GEMINI 3.8 FLASH)</span>
+                <span>STATUS: SOVEREIGN INVARIANT ENFORCED</span>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

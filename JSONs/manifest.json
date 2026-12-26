@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0.0",
+  "workspace_root": "B:\\Active_Workspace\\Learning_Academy",
+  "generated_at_utc": "2026-12-26T15:31:00Z",
+  "stdlib_only": true,
+  "directories": [
+    "assets",
+    "Audits",
+    "Bash",
+    "Cards",
+    "certificates",
+    "extras",
+    "Handoffs",
+    "JSONs",
+    "Logs",
+    "Loops",
+    "Markdown",
+    "Nexus",
+    "Packs",
+    "Python",
+    "Visuals"
+  ],
+  "note": "Seeded from verified session digests; run generate_manifest.py on B:\\Active_Workspace\\Learning_Academy to compute hashes for all local files including Visuals, Nexus, Packs, and Cards.",
+  "files": [
+    {
+      "path": "Markdown/MarkdownTheMARKDOWN.md",
+      "stage": "M1_Intent",
+      "size_bytes": 7446,
+      "sha256": "3caa72cb2f2e48eacc91d9441a7eb0302a9f2d136f99a3638901d212e5d13912",
+      "status": "VERIFIED_IN_SESSION"
+    },
+    {
+      "path": "JSONs/JsonTheJSON.json",
+      "stage": "M2_Contract",
+      "size_bytes": 7024,
+      "sha256": "a72bcbb06dfa7d888e668ff5e5235e144f72fdf0fdfccdef39fc772923d15d0e",
+      "status": "VERIFIED_IN_SESSION"
+    },
+    {
+      "path": "JSONs/JsonTheJSON.schema.json",
+      "stage": "M2_Schema",
+      "size_bytes": 7796,
+      "sha256": "b693e76d4c59bde464e0583fb2ff5163885ddfcee963f332b5b5d2579b94f25d",
+      "status": "VERIFIED_IN_SESSION"
+    },
+    {
+      "path": "Python/PythonThePYTHON.py",
+      "stage": "M3_Engine",
+      "size_bytes": 21039,
+      "sha256": "5c7fd6874f552e31ee516b60e391434f5f6473cd3e56fc01e3f6fdcf7223bcd8",
+      "status": "VERIFIED_IN_SESSION"
+    },
+    {
+      "path": "Bash/BashTheBASH.sh",
+      "stage": "M4_Bootstrap",
+      "size_bytes": 8436,
+      "sha256": "1695a598709afa36727537f5d01a93f48a6a542b7920a48940406e0d446bdf89",
+      "status": "VERIFIED_IN_SESSION"
+    },
+    {
+      "path": "Loops/LoopTheLOOP.py",
+      "stage": "M5_Cadence",
+      "size_bytes": 12521,
+      "sha256": "7593715e24018d014dfdff55a7383669621f4168087a1474029d9f773b1014db",
+      "status": "VERIFIED_IN_SESSION"
+    },
+    {
+      "path": "Logs/LogTheLOG.py",
+      "stage": "M6_Telemetry",
+      "size_bytes": 11572,
+      "sha256": "cea9375ac486c4a598aa0908bb5a6fb2b904f7f2378a96358f2282973b87c4ff",
+      "status": "VERIFIED_IN_SESSION"
+    },
+    {
+      "path": "Audits/AuditTheAUDIT.py",
+      "stage": "M7_Governance",
+      "size_bytes": 12540,
+      "sha256": "03f2fa753dbf6056efee99db36e881c1954ded12f3757889170d84fab9c34f26",
+      "status": "VERIFIED_IN_SESSION"
+    },
+    {
+      "path": "Audits/tcip/TCIP_Engine.py",
+      "stage": "TCIP_Engine",
+      "size_bytes": 20253,
+      "sha256": null,
+      "status": "SIZE_VERIFIED_PENDING_LOCAL_HASH"
+    },
+    {
+      "path": "Audits/tcip/TRI_CAMERAL_INVARIANT_PROTOCOL_TCIP.md",
+      "stage": "TCIP_Spec",
+      "size_bytes": 9190,
+      "sha256": null,
+      "status": "SIZE_VERIFIED_PENDING_LOCAL_HASH"
+    },
+    {
+      "path": "Audits/tcip/TCIP_SANCTION_CERTIFICATE_PythonThePYTHON.json",
+      "stage": "TCIP_Cert",
+      "size_bytes": 1931,
+      "sha256": null,
+      "status": "SIZE_VERIFIED_PENDING_LOCAL_HASH"
+    },
+    {
+      "path": "Audits/tcip/TCIP_SANCTION_CERTIFICATE_TCIP_Engine.json",
+      "stage": "TCIP_Cert",
+      "size_bytes": 1927,
+      "sha256": null,
+      "status": "SIZE_VERIFIED_PENDING_LOCAL_HASH"
+    }
+  ]
+}

@@ -1,0 +1,374 @@
+{
+  "schema_version": "1.0.0",
+  "workspace_root": "B:\\Active_Workspace\\Learning_Academy",
+  "generated_at_utc": "2026-12-26T16:00:00.298859+00:00",
+  "stdlib_only": true,
+  "file_count": 73,
+  "files": [
+    {
+      "path": "ACADEMIC_FACULTY_TRANSLATION_BRIDGE.md",
+      "size_bytes": 5999,
+      "sha256": "3d746ec7cb32d92f8bae71850bbd70d42024094232a1658c586b3590170a311b"
+    },
+    {
+      "path": "ACADEMY_PEER_TEACHER_REGISTRY.json",
+      "size_bytes": 1931,
+      "sha256": "24c253a88811fed1bbd8e558237665c0aeaeef9c35d6aa1e173e527304d50bfc"
+    },
+    {
+      "path": "AcademyPipelineTheORCHESTRATOR.py",
+      "size_bytes": 8872,
+      "sha256": "a3f337b082850af9678d211325ead0db79b976ed9ed170dd7a1964077bce7c30"
+    },
+    {
+      "path": "assets/AIR_GAPPED_INDEX_CARDS_PRINTABLE.html",
+      "size_bytes": 14745,
+      "sha256": "6a85cce93276586c8654d1a3ef764f42c75c8c789385594466bf7665181f05bf"
+    },
+    {
+      "path": "assets/FIELD_KIT_MASTER_PRINT_PACKET.html",
+      "size_bytes": 66542,
+      "sha256": "e1dab101bce4a2bc77e37ef4e1ec8d29d33ca54f352f5e9a511f280a7c6f2ce3"
+    },
+    {
+      "path": "assets/TRIAD_RED_PEN_AUDIT_WORKSHEET.html",
+      "size_bytes": 18054,
+      "sha256": "c5bb23900c1901c7ca63a9f934819b81f00e8a63e86555341dd079922dee6100"
+    },
+    {
+      "path": "Audits/AuditTheAUDIT.py",
+      "size_bytes": 12540,
+      "sha256": "03f2fa753dbf6056efee99db36e881c1954ded12f3757889170d84fab9c34f26"
+    },
+    {
+      "path": "Audits/tcip/TCIP_Engine.py",
+      "size_bytes": 20253,
+      "sha256": "28e0981c7fb05230286cdf2ee6629d80e1d051df506fb2245096b8247009be7e"
+    },
+    {
+      "path": "Audits/tcip/TCIP_SANCTION_CERTIFICATE_PythonThePYTHON.json",
+      "size_bytes": 1931,
+      "sha256": "bf47355e1d03f9e40bf114be5068d264f1aaaaf91221e8ecc547e4f5b1cf4df2"
+    },
+    {
+      "path": "Audits/tcip/TCIP_SANCTION_CERTIFICATE_TCIP_Engine.json",
+      "size_bytes": 1927,
+      "sha256": "2d76e4e93c10656cd4aa8c62951d0fc28c9acfa73035978a5a562db4e747fa0d"
+    },
+    {
+      "path": "Audits/tcip/TRI_CAMERAL_INVARIANT_PROTOCOL_TCIP.md",
+      "size_bytes": 9190,
+      "sha256": "afcc09393a5c0e02051e8e8cf5765f09d6f8b94e0f184a0585543dd2ec6d36f3"
+    },
+    {
+      "path": "Bash/BashTheBASH.sh",
+      "size_bytes": 8436,
+      "sha256": "1695a598709afa36727537f5d01a93f48a6a542b7920a48940406e0d446bdf89"
+    },
+    {
+      "path": "Cards/CARD-01_The_Aluminum_Can.json",
+      "size_bytes": 1044,
+      "sha256": "7f9a0eec8e3d93d55b9b37e2d59936d1ca9dcc28dea1377273a0c5178e4c926a"
+    },
+    {
+      "path": "Cards/CARD-01_The_Aluminum_Can.svg",
+      "size_bytes": 9028,
+      "sha256": "0b2aa70a5488a58274315be9c83e8c36f595426e2c29044c4593703cca24eb91"
+    },
+    {
+      "path": "Cards/CARD-02_The_Nutrition_Label.json",
+      "size_bytes": 1040,
+      "sha256": "ef0def53e4569de7093dc9df472f1034d8d5d4ee069dcb649d5c045d0e0a65b5"
+    },
+    {
+      "path": "Cards/CARD-02_The_Nutrition_Label.svg",
+      "size_bytes": 9015,
+      "sha256": "36ce2380a8ea2fa652119abeecb848bad04554e9a211a0288986f7d43c6df6d8"
+    },
+    {
+      "path": "Cards/CARD-03_The_Electric_Motor.json",
+      "size_bytes": 1071,
+      "sha256": "0b44aed7457493563044a2b4b70639ae19f995893fe1a1714aaf101735f69b8b"
+    },
+    {
+      "path": "Cards/CARD-03_The_Electric_Motor.svg",
+      "size_bytes": 9070,
+      "sha256": "7c1c36ec92020eef33c62c34c410be840b3a96e9c46fa638b85b77be3f0db7c6"
+    },
+    {
+      "path": "Cards/CARD-04_The_Starter_Switch.json",
+      "size_bytes": 1061,
+      "sha256": "411f6f1a6dcea093e2c538a10e66a1876d7da47d8cd3180a4a8facb8723af660"
+    },
+    {
+      "path": "Cards/CARD-04_The_Starter_Switch.svg",
+      "size_bytes": 9070,
+      "sha256": "6ff0c6505437a411a47460d7ba5c35a50aa63afa8c5c84fa6544b4eca733af6f"
+    },
+    {
+      "path": "Cards/CARD-05_The_800_RPM_Governor.json",
+      "size_bytes": 1040,
+      "sha256": "c15b22f8904276c6175f43f6e8ba1bfa5b4675cc68c1e822685b6a50d53f27cb"
+    },
+    {
+      "path": "Cards/CARD-05_The_800_RPM_Governor.svg",
+      "size_bytes": 9026,
+      "sha256": "36a7cb69692b18483cf4c7b46c0754145a610807154384254ceabe99f7f517e5"
+    },
+    {
+      "path": "Cards/CARD-06_The_Dashboard_Gauges.json",
+      "size_bytes": 1047,
+      "sha256": "02796412a58b1b6249b3b621af23afb2ed3fa80f9b8006eec50add14796deaed"
+    },
+    {
+      "path": "Cards/CARD-06_The_Dashboard_Gauges.svg",
+      "size_bytes": 9039,
+      "sha256": "dedb7db8bfd5a41546b41fb4ec8a6aea1a4fe15054b00aff3636ea8ccd754d03"
+    },
+    {
+      "path": "Cards/CARD-07_The_City_Inspector.json",
+      "size_bytes": 1072,
+      "sha256": "be8eccea6c4d3164a9c387309bf703b0dba0e1c411b7348e1f8aa6f1a2399da7"
+    },
+    {
+      "path": "Cards/CARD-07_The_City_Inspector.svg",
+      "size_bytes": 9087,
+      "sha256": "2dc3673743dd390be59c56e06e5f2baf7c5e8f031f13376b2ff10006343b657a"
+    },
+    {
+      "path": "Cards/CARD-08_The_Pink_Slip.json",
+      "size_bytes": 1057,
+      "sha256": "595cdc489d650adf92b8a710c227ec98ed484ff248f6bbf4e450f35a3ea140ae"
+    },
+    {
+      "path": "Cards/CARD-08_The_Pink_Slip.svg",
+      "size_bytes": 9045,
+      "sha256": "1e9237159a11d54d449df6df3296e4be6db5e6868e9e9fd93d4919fb465102fc"
+    },
+    {
+      "path": "Cards/CARD-09_The_Ouroboros_Nexus.json",
+      "size_bytes": 1058,
+      "sha256": "515563367ecb88b7de89036bb99554c203bca11ab8d8438405a5dc3663a9d15d"
+    },
+    {
+      "path": "Cards/CARD-09_The_Ouroboros_Nexus.svg",
+      "size_bytes": 9049,
+      "sha256": "567e5fc9be215b6e25d69a9d38444137116292a1e641b6cca8655e6681caaca7"
+    },
+    {
+      "path": "Cards/CARD-10_The_Steel_Briefcase.json",
+      "size_bytes": 1064,
+      "sha256": "ec3a57e379eb9e6c16265859c05eb243586747c644e3f397bc18a435b7834153"
+    },
+    {
+      "path": "Cards/CARD-10_The_Steel_Briefcase.svg",
+      "size_bytes": 9072,
+      "sha256": "c0ac03abb00be581c5b9ae9717e7cac54daeede89d47abea27cfa73275f3a977"
+    },
+    {
+      "path": "CardsTheCARDS.py",
+      "size_bytes": 26759,
+      "sha256": "63d785a9ae41e41a0f7e72b8ceefbe1dee3473ff0181d08a07907d95e7bc00ae"
+    },
+    {
+      "path": "certificates/GRADUATION_CERTIFICATE_Founder___Master_Craftsman.json",
+      "size_bytes": 2990,
+      "sha256": "12ddae0f03c18c55c0a71a72fc7ba3dac970ea3cca20d3913fb60301c5175ab0"
+    },
+    {
+      "path": "certificates/GRADUATION_DIPLOMA_Founder___Master_Craftsman.svg",
+      "size_bytes": 6952,
+      "sha256": "1b764458b40638c95e6d4da39fd5913f87987c5aadba9e087ca1c382b24314b0"
+    },
+    {
+      "path": "certificates/GRADUATION_METAL_DISK_Founder___Master_Craftsman.svg",
+      "size_bytes": 9251,
+      "sha256": "f797a355b0bafcf3b3b6b45859feb2efc2e6972702f9ce574a436d1a7f271ee8"
+    },
+    {
+      "path": "ClassroomTheCLASSROOM.py",
+      "size_bytes": 12560,
+      "sha256": "fc549031a92fd0d0704636a3533aa8a8f6900bc049f926344497c2d8712dd017"
+    },
+    {
+      "path": "CURRICULUM_6_SESSIONS.md",
+      "size_bytes": 10892,
+      "sha256": "40ded3ef5aff9ee2571bbf445573fd0f3474b5989b923c4aad1666eb452ed9fc"
+    },
+    {
+      "path": "extras/AmberBOO_HalloweenMatch3.py",
+      "size_bytes": 14585,
+      "sha256": "2c168223d3a05a4569e2d4916a559ded51e96a1e886cf01037f5f014c59128b7"
+    },
+    {
+      "path": "FIELD_MANUAL_ZERO_COMPUTER_CLASSROOM.md",
+      "size_bytes": 6181,
+      "sha256": "f06d38461eef59a68ce6b695cacf277e21a56d485859ec550d58519d2146c733"
+    },
+    {
+      "path": "FIELD_MATERIALS_PACKOUT_CHECKLIST.md",
+      "size_bytes": 6028,
+      "sha256": "df562d6f7a2fcf259bcb72382331f2f0a6766398ef4d1d40c3cb423146d495e4"
+    },
+    {
+      "path": "GenerateFieldKit.py",
+      "size_bytes": 4353,
+      "sha256": "9ee948f3dba9d15f2dbbb88d67e2c4c134d578db7c8d5970abe8f66d516bc02c"
+    },
+    {
+      "path": "GraduationTheDIPLOMA.py",
+      "size_bytes": 24134,
+      "sha256": "04e29ec6b1e448472aa7365b9291f9c22fde41df46143f439bf3190972b987c2"
+    },
+    {
+      "path": "Handoffs/HandoffTheHANDOFF.py",
+      "size_bytes": 11867,
+      "sha256": "37ffbcf061eff46c61b08aa3adfd24f818ae7e3fba216d2e7355140bfa446a9c"
+    },
+    {
+      "path": "Handoffs/MASTER_HANDOFF_CERTIFICATE.json",
+      "size_bytes": 2998,
+      "sha256": "97914244019f4f9935e7e8e7f0beeee08ccafda8da7de58756059c2b3f734bbb"
+    },
+    {
+      "path": "JSONs/JsonTheJSON.json",
+      "size_bytes": 7024,
+      "sha256": "ab78690491cce49b9dbdca1b85b88db272f38594d8a26cf0e73685b68128a050"
+    },
+    {
+      "path": "JSONs/JsonTheJSON.schema.json",
+      "size_bytes": 7796,
+      "sha256": "b693e76d4c59bde464e0583fb2ff5163885ddfcee963f332b5b5d2579b94f25d"
+    },
+    {
+      "path": "learning_academy_readme.md",
+      "size_bytes": 4241,
+      "sha256": "f76f5cef2d975986903b0b60e9ef3ed4c8bd443e8b7f3e18abc6f9c3e598a115"
+    },
+    {
+      "path": "Logs/history_2026_10/activation.log",
+      "size_bytes": 15218,
+      "sha256": "b86d7a1fa1dfa8bc22d011a777dcc0e462a653fba386b9674306cce956b46558"
+    },
+    {
+      "path": "Logs/history_2026_10/runtime.log",
+      "size_bytes": 2172,
+      "sha256": "4b7a308414ba08ea59b105932cd9c9ffb4b4aebc2711f1baf8c30c353b7284d9"
+    },
+    {
+      "path": "Logs/history_2026_10/supervisor.log",
+      "size_bytes": 10586,
+      "sha256": "fcd3ed4a64e07cd463c1146ac937333c80c9fb53fd1693b1a2500c6e5d7239c9"
+    },
+    {
+      "path": "Logs/LogTheLOG.py",
+      "size_bytes": 11572,
+      "sha256": "cea9375ac486c4a598aa0908bb5a6fb2b904f7f2378a96358f2282973b87c4ff"
+    },
+    {
+      "path": "Loops/LoopTheLOOP.py",
+      "size_bytes": 12521,
+      "sha256": "7593715e24018d014dfdff55a7383669621f4168087a1474029d9f773b1014db"
+    },
+    {
+      "path": "Markdown/learning_academy_gitignore.md",
+      "size_bytes": 572,
+      "sha256": "7525a40a130c75d6ca30b118327fe6d651ead1a0e725068358bd11a410e4256b"
+    },
+    {
+      "path": "Markdown/MarkdownTheMARKDOWN.md",
+      "size_bytes": 7446,
+      "sha256": "d934447dc65c463268fb098d2eb76b2cd6b52402ef0af34ce69d0ff36129b7f4"
+    },
+    {
+      "path": "Nexus/NexusTheNEXUS.py",
+      "size_bytes": 9536,
+      "sha256": "1e087e74e84d39fb2a7c4c6ef99343314fb08657072da9519e7f3d2157a08274"
+    },
+    {
+      "path": "Packs/PackThePACK.py",
+      "size_bytes": 8107,
+      "sha256": "15bd777b94684f333faa87b0747dd4c7ba772eeff23d95d9ddd5aa61face665a"
+    },
+    {
+      "path": "Python/generate_manifest.py",
+      "size_bytes": 2170,
+      "sha256": "971f869dad6c18461b4f9ac5bb751ef14170290b99c7fc13882528f62192d6ae"
+    },
+    {
+      "path": "Python/PythonThePYTHON.py",
+      "size_bytes": 21039,
+      "sha256": "5c7fd6874f552e31ee516b60e391434f5f6473cd3e56fc01e3f6fdcf7223bcd8"
+    },
+    {
+      "path": "Python/synthesized_pipeline.py",
+      "size_bytes": 2636,
+      "sha256": "9c287bec4cc3c03c2c1d493a0b7f5548afb9fc31f70f7e4515bfb600092a0a44"
+    },
+    {
+      "path": "SUCCESSION_CURRICULUM.md",
+      "size_bytes": 5058,
+      "sha256": "5e5bff24e24886a3aebd33de9e748ada01c4192f5d4acfbfd02f71181d66d6fc"
+    },
+    {
+      "path": "Visuals/FLOW_CANVAS_DASHBOARD.html",
+      "size_bytes": 26141,
+      "sha256": "7adfa8500eeaca2835192c090cf594ff3cae8efc27ffb0753aad288d3066d0e3"
+    },
+    {
+      "path": "Visuals/STEP_01_MarkdownTheMARKDOWN.svg",
+      "size_bytes": 6445,
+      "sha256": "5bde547df8c60419e9a221ef25c0deb70cb7c6a683907bd90d29f31ac52d42cb"
+    },
+    {
+      "path": "Visuals/STEP_02_JsonTheJSON.svg",
+      "size_bytes": 6493,
+      "sha256": "c415dda4b6436907e599c450a39c7e365d583e33f8333aa039fac69ba86b2ea4"
+    },
+    {
+      "path": "Visuals/STEP_03_PythonThePYTHON.svg",
+      "size_bytes": 6538,
+      "sha256": "87c6d95b468969c4a4c7bf7ad97dc5571694cb5f46920d7b5c2f533cb08130e6"
+    },
+    {
+      "path": "Visuals/STEP_04_BashTheBASH.svg",
+      "size_bytes": 6346,
+      "sha256": "9c4d00f44bb192e1dc2325c562f544fea6c73f9a7b5d223e7cef120653197b0e"
+    },
+    {
+      "path": "Visuals/STEP_05_LoopTheLOOP.svg",
+      "size_bytes": 6271,
+      "sha256": "3006a1778a681c3bb46d8f2d0ce7bddb315663ba9bd3239fa226a0d8172e30eb"
+    },
+    {
+      "path": "Visuals/STEP_06_LogTheLOG.svg",
+      "size_bytes": 6355,
+      "sha256": "586ecad038cabf605912477c7e5e21c13e088123e4f69fab19e4781498325865"
+    },
+    {
+      "path": "Visuals/STEP_07_AuditTheAUDIT.svg",
+      "size_bytes": 6322,
+      "sha256": "4d0654cd66a94c05d45402ed9370bde72611fff503eafe8b94e8678a3ebc402a"
+    },
+    {
+      "path": "Visuals/STEP_08_HandoffTheHANDOFF.svg",
+      "size_bytes": 6246,
+      "sha256": "64eb711d43e0340b55383930d1e6962cdedd3b0d7a963bb2dbc1adea978d0f48"
+    },
+    {
+      "path": "Visuals/STEP_09_NexusTheNEXUS.svg",
+      "size_bytes": 6211,
+      "sha256": "7c8f280f95e889bcf8ff3b6eff004cb60cf309356820678c13cf9afd159a2f0a"
+    },
+    {
+      "path": "Visuals/STEP_10_PackThePACK.svg",
+      "size_bytes": 6418,
+      "sha256": "10f8916fe46c30f3acf8b60b0ef001f2e2603aa8626919d70a3e5774567e8713"
+    },
+    {
+      "path": "Visuals/VisualTheVISUAL.py",
+      "size_bytes": 40149,
+      "sha256": "e508993328a706dc26fd4f28cde8e2041c1f4df1fab12647911985a762a14d6e"
+    }
+  ]
+}

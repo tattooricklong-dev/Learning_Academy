@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SysStalker2: Recursive Suite Visual Circuit Board</title>
+    <style>
+        :root {
+            --bg-deep: #050811;
+            --bg-grid: rgba(255, 255, 255, 0.04);
+            --border-dim: rgba(255, 255, 255, 0.08);
+            --text-main: #f1f5f9;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(var(--bg-grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+        header {
+            padding: 30px 40px;
+            border-bottom: 1px solid var(--border-dim);
+            backdrop-filter: blur(12px);
+            background: rgba(5, 8, 17, 0.85);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .title-group h1 {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .title-group p {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+        .stats-strip {
+            display: flex;
+            gap: 20px;
+        }
+        .stat-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-dim);
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-align: right;
+        }
+        .stat-label { font-size: 10px; color: #64748b; font-weight: 700; text-transform: uppercase; }
+        .stat-val { font-size: 14px; color: #38bdf8; font-weight: 700; font-family: monospace; }
+        
+        /* Soda Can Adult Classroom Callout Banner */
+        .classroom-banner {
+            max-width: 1700px;
+            margin: 25px auto 0 auto;
+            width: calc(100% - 80px);
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.6), rgba(15, 23, 42, 0.8));
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 14px;
+            padding: 20px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+        .classroom-text h2 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #38bdf8;
+            margin-bottom: 4px;
+        }
+        .classroom-text p {
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+        .classroom-badge {
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid #38bdf8;
+            color: #38bdf8;
+            font-weight: 700;
+            font-size: 11px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+        }
+
+        main {
+            padding: 30px 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+            gap: 30px;
+            max-width: 1700px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .circuit-node {
+            background: rgba(10, 15, 29, 0.7);
+            border: 1px solid var(--border-dim);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        .circuit-node:hover {
+            transform: translateY(-4px);
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 16px 40px rgba(56, 189, 248, 0.15);
+        }
+        .node-header {
+            padding: 14px 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border-bottom: 1px solid var(--border-dim);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .node-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 12px;
+            border: 1.5px solid;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        .node-stage {
+            font-size: 11px;
+            font-weight: 600;
+            color: #64748b;
+            letter-spacing: 1px;
+        }
+        .svg-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Slide-Out Adult Classroom Modal / Drawer */
+        #classroom-modal {
+            position: fixed;
+            top: 0; right: -560px;
+            width: 540px; height: 100vh;
+            background: rgba(10, 15, 29, 0.96);
+            backdrop-filter: blur(16px);
+            border-left: 1px solid rgba(56, 189, 248, 0.3);
+            box-shadow: -12px 0 40px rgba(0,0,0,0.8);
+            transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 999;
+            padding: 40px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow-y: auto;
+        }
+        #classroom-modal.open {
+            right: 0;
+        }
+        .modal-close-btn {
+            align-self: flex-end;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-dim);
+            color: #94a3b8;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .modal-close-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+        .modal-step-tag {
+            font-size: 11px;
+            font-weight: 700;
+            color: #38bdf8;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .modal-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-top: -8px;
+        }
+        .modal-section {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .modal-section-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+        .modal-section-text {
+            font-size: 14px;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+        .modal-quote {
+            border-left: 3px solid #38bdf8;
+            padding-left: 14px;
+            font-style: italic;
+            color: #38bdf8;
+            font-weight: 500;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 24px;
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+            border-top: 1px solid var(--border-dim);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="title-group">
+            <h1>SysStalker2: Recursive Architecture Flow Canvas</h1>
+            <p>10-Stage Self-Describing System Design & Cognitive Ladder</p>
+        </div>
+        <div class="stats-strip">
+            <div class="stat-item">
+                <div class="stat-label">Verified Nodes</div>
+                <div class="stat-val">10 / 10</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Triad Consensus</div>
+                <div class="stat-val">3/0 UNANIMOUS</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Tradable Cards</div>
+                <div class="stat-val" style="color: #fbbf24;">10/10 MINTED</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Academy Model</div>
+                <div class="stat-val" style="color: #38bdf8;">PEER TEACHER</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Integrity Status</div>
+                <div class="stat-val">100% SHA-256</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="classroom-banner">
+        <div class="classroom-text">
+            <h2>Peer Teaching Academy: Forward Movement Model &amp; Tradable Cards</h2>
+            <p>Click on any node to view its physical trade twin or inspect its <strong>Trainable &amp; Tradable System Card</strong>. Under the 1-year warranty, students return to teach, level up their cards, and launch independent classes on their own timeline.</p>
+        </div>
+        <div class="classroom-badge">DOCENDO DISCIMUS</div>
+    </div>
+
+    <main>
+        
+            <div class="circuit-node" id="node-01" onclick="focusNode('01')">
+                <div class="node-header">
+                    <span class="node-badge" style="border-color: #38bdf8; color: #38bdf8;">STEP 01</span>
+                    <span class="node-stage">INTENT & ARCHITECTURE</span>
+                </div>
+                <div class="svg-container">
+                    <img src="STEP_01_MarkdownTheMARKDOWN.svg" alt="MarkdownTheMARKDOWN" />
+                </div>
+            </div>
+            
+            <div class="circuit-node" id="node-02" onclick="focusNode('02')">
+                <div class="node-header">
+                    <span class="node-badge" style="border-color: #f59e0b; color: #f59e0b;">STEP 02</span>
+                    <span class="node-stage">CONTRACT & SCHEMA</span>
+                </div>
+                <div class="svg-container">
+                    <img src="STEP_02_JsonTheJSON.svg" alt="JsonTheJSON" />
+                </div>
+            </div>
+            
+            <div class="circuit-node" id="node-03" onclick="focusNode('03')">
+                <div class="node-header">
+                    <span class="node-badge" style="border-color: #10b981; color: #10b981;">STEP 03</span>
+                    <span class="node-stage">EXECUTION & SYNTHESIS</span>
+                </div>
+                <div class="svg-container">
+                    <img src="STEP_03_PythonThePYTHON.svg" alt="PythonThePYTHON" />
+                </div>
+            </div>
+            
+            <div class="circuit-node" id="node-04" onclick="focusNode('04')">
+                <div class="node-header">
+                    <span class="node-badge" style="border-color: #ec4899; color: #ec4899;">STEP 04</span>
+                    <span class="node-stage">BOOTSTRAP & TRAPS</span>
+                </div>
+                <div class="svg-container">
+                    <img src="STEP_04_BashTheBASH.svg" alt="BashTheBASH" />
+                </div>
+            </div>
+            
+            <div class="circuit-node" id="node-05" onclick="focusNode('05')">
+                <div class="node-header">
+                    <span class="node-badge" style="border-color: #8b5cf6; color: #8b5cf6;">STEP 05</span>
+                    <span class="node-stage">CADENCE & SUPERVISOR</span>
+                </div>
+                <div class="svg-container">
+                    <img src="STEP_05_LoopTheLOOP.svg" alt="LoopTheLOOP" />
+                </div>
+            </div>
+            
+            <div class="circuit-node" id="node-06" onclick="focusNode('06')">
+                <div class="node-header">
+                    <span class="node-badge" style="border-color: #06b6d4; color: #06b6d4;">STEP 06</span>
+                    <span class="node-stage">OBSERVABILITY</span>
+                </div>
+                <div class="svg-container">
+                    <img src="STEP_06_LogTheLOG.svg" alt="LogTheLOG" />
+                </div>
+            </div>
+            
+            <div class="circuit-node" id="node-07" onclick="focusNode('07')">
+                <div class="node-header">
+                    <span class="node-badge" style="border-color: #eab308; color: #eab308;">STEP 07</span>
+                    <span class="node-stage">TRIAD GOVERNANCE</span>
+                </div>
+                <div class="svg-container">
+                    <img src="STEP_07_AuditTheAUDIT.svg" alt="AuditTheAUDIT" />
+                </div>
+            </div>
+            
+            <div class="circuit-node" id="node-08" onclick="focusNode('08')">
+                <div class="node-header">
+                    <span class="node-badge" style="border-color: #6366f1; color: #6366f1;">STEP 08</span>
+                    <span class="node-stage">MASTER RELAY</span>
+                </div>
+                <div class="svg-container">
+                    <img src="STEP_08_HandoffTheHANDOFF.svg" alt="HandoffTheHANDOFF" />
+                </div>
+            </div>
+            
+            <div class="circuit-node" id="node-09" onclick="focusNode('09')">
+                <div class="node-header">
+                    <span class="node-badge" style="border-color: #f43f5e; color: #f43f5e;">STEP 09</span>
+                    <span class="node-stage">RECURSION FEEDBACK</span>
+                </div>
+                <div class="svg-container">
+                    <img src="STEP_09_NexusTheNEXUS.svg" alt="NexusTheNEXUS" />
+                </div>
+            </div>
+            
+            <div class="circuit-node" id="node-10" onclick="focusNode('10')">
+                <div class="node-header">
+                    <span class="node-badge" style="border-color: #22c55e; color: #22c55e;">STEP 10</span>
+                    <span class="node-stage">DISTRIBUTION</span>
+                </div>
+                <div class="svg-container">
+                    <img src="STEP_10_PackThePACK.svg" alt="PackThePACK" />
+                </div>
+            </div>
+            
+    </main>
+
+    <!-- Slide-Out Classroom Drawer -->
+    <div id="classroom-modal">
+        <button class="modal-close-btn" onclick="closeModal()">✕ CLOSE</button>
+        <span class="modal-step-tag" id="m-tag">STEP 01</span>
+        <h2 class="modal-title" id="m-title">The Soda Can on Your Desk</h2>
+        
+        <div class="modal-section">
+            <div class="modal-section-title">Physical World Trade Twin</div>
+            <div class="modal-section-text" id="m-twin">Looking at a real object and writing down its physical properties in plain English.</div>
+        </div>
+
+        <div class="modal-section">
+            <div class="modal-section-title">Why This Matters (The Common Sense)</div>
+            <div class="modal-section-text" id="m-why">Most people think coding starts with typing cryptic symbols. It doesn't. It starts with human observation.</div>
+        </div>
+
+        <div class="modal-section">
+            <div class="modal-section-title">The "Aha!" Takeaway</div>
+            <div class="modal-section-text modal-quote" id="m-quote">"Computers cannot look at your desk. You have to be the computer's eyes."</div>
+
+            <div class="modal-section-title" style="margin-top: 24px; color: #fbbf24;">Trainable &amp; Tradable Guild Card</div>
+            <div style="background: rgba(15,23,42,0.8); border: 1px solid rgba(251,191,36,0.3); border-radius: 8px; padding: 14px; margin-top: 8px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <span id="m-card-name" style="font-weight: 800; color: #f8fafc; font-size: 15px;">CARD-01: The Aluminum Can</span>
+                    <span id="m-card-badge" style="background: rgba(251,191,36,0.2); color: #fbbf24; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 4px; border: 1px solid #fbbf24;">LVL 2 JOURNEYMAN</span>
+                </div>
+                <div style="font-size: 12px; color: #94a3b8; margin-bottom: 8px;" id="m-card-ability">
+                    Action: Translates physical artifacts into plain English blueprints with zero syntax noise.
+                </div>
+                <div style="display: flex; gap: 12px; font-size: 11px; color: #cbd5e1; font-weight: 700;">
+                    <span>STR: <span id="m-card-str" style="color: #38bdf8;">14</span></span>
+                    <span>AGI: <span id="m-card-agi" style="color: #38bdf8;">16</span></span>
+                    <span>INT: <span id="m-card-int" style="color: #38bdf8;">22</span></span>
+                    <span style="margin-left: auto; color: #fbbf24;" id="m-card-xp">250 XP (TRAINED)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        SysStalker2 Recursive Architecture Suite &bull; Clean Room Standard Library Vector Engine &bull; Zero Third-Party Dependencies
+    </footer>
+
+    <script>
+        const CLASSROOM_DATA = {
+            "01": {
+                "tag": "STEP 01 / INTENT & BLUEPRINT",
+                "title": "The Soda Can on Your Desk",
+                "twin": "Looking at an ordinary physical object and writing down what it is: height, diameter, material, contents, pressure, and temperature.",
+                "why": "Most adults think coding starts with strange code syntax. It doesn't. It starts with observation. If you can describe what a can looks like and whether the tab is opened, you've completed the hardest part: capturing reality without ambiguity.",
+                "quote": "Computers cannot see your desk. You have to be the computer's eyes.",
+                "card": {
+                    "id": "CARD-01",
+                    "name": "The Aluminum Can",
+                    "lvl": 2,
+                    "rank": "JOURNEYMAN",
+                    "ability": "Translates physical artifacts into plain English blueprints with zero syntax noise.",
+                    "str": 14,
+                    "agi": 16,
+                    "int": 22,
+                    "xp": 250
+                }
+            },
+            "02": {
+                "tag": "STEP 02 / CONTRACT & SCHEMA",
+                "title": "The Nutrition Label & Spec Sheet",
+                "twin": "The nutrition facts and ingredient list stamped on the back of the can.",
+                "why": "Why does every soda can have a standardized nutrition label? Because store scanners, delivery trucks, and regulators need predictable facts, not poetry. JSON is simply that label—exact labels and values formatted so machines never guess.",
+                "quote": "JSON isn't coding. It is just a digital spec sheet with labels and values.",
+                "card": {
+                    "id": "CARD-02",
+                    "name": "The Nutrition Label",
+                    "lvl": 1,
+                    "rank": "APPRENTICE",
+                    "ability": "Strict Validation: Prevents ambiguous types and schema rot across process boundaries.",
+                    "str": 22,
+                    "agi": 12,
+                    "int": 18,
+                    "xp": 0
+                }
+            },
+            "03": {
+                "tag": "STEP 03 / EXECUTION & ENGINE",
+                "title": "The Vending Machine Mechanism",
+                "twin": "The gears, coin slot, and drop-arm inside a cold soda vending machine.",
+                "why": "The vending machine doesn't care about philosophy. It checks: Was enough money inserted? Is the beverage cold? Drop the arm. Python is the electric motor that reads the spec sheet and does the physical work.",
+                "quote": "Python is just the electric motor that moves the parts you defined."
+            },
+            "04": {
+                "tag": "STEP 04 / BOOTSTRAP & IGNITION",
+                "title": "The Key in the Ignition",
+                "twin": "Turning the starter key in your truck or flipping the main breaker switch on a job site.",
+                "why": "Before an engine fires, electricity must reach the starter motor. Before a software machine runs, someone has to turn the key and set the emergency stop traps. That is all Bash does.",
+                "quote": "Bash is just turning the key and checking the dashboard warning lights."
+            },
+            "05": {
+                "tag": "STEP 05 / SUPERVISOR & CADENCE",
+                "title": "The Engine's Steady Idle (800 RPM)",
+                "twin": "The rhythmic, steady pulse of a well-tuned engine idling at a stoplight.",
+                "why": "If an engine races too fast, it overheats. If it drops too slow, it stalls. The Loop is a governor that fires at an exact tempo (e.g. 50 times a second), checking sensors without wasting CPU or fuel.",
+                "quote": "A loop is not an endless trap; it is the machine's heartbeat keeping it alive."
+            },
+            "06": {
+                "tag": "STEP 06 / OBSERVABILITY & GAUGES",
+                "title": "The Oil Gauge and Speedometer",
+                "twin": "The cluster of gauges behind your steering wheel telling you what's happening under the hood.",
+                "why": "You wouldn't drive cross-country with a taped-over dashboard. Logs are those dials. If the soda can't pressure spikes too high in the trunk, the log warns you before it bursts.",
+                "quote": "Logs are not boring text files; they are your dashboard gauges."
+            },
+            "07": {
+                "tag": "STEP 07 / TRIAD GOVERNANCE",
+                "title": "The City Building Inspector",
+                "twin": "The inspector who walks the job site with a codebook to ensure the wiring won't burn the house down.",
+                "why": "Tradespeople don't take anyone's word for it; they pull a tape measure and use a level. The Triad (Architect, Shadowsmith, Arbiter) checks the structure before the walls go up. If someone left loose wires, it's rejected.",
+                "quote": "Auditing isn't criticism; it's the safety check that protects the house."
+            },
+            "08": {
+                "tag": "STEP 08 / MASTER RELAY",
+                "title": "The Signed Bill of Sale & Inspection Sticker",
+                "twin": "The pink slip, bill of sale, and state safety inspection sticker on your windshield.",
+                "why": "When you buy a truck or house, you want the title in hand with the official notary stamp. The Handoff Certificate is that exact paper: a cryptographic, unforgeable receipt proving the whole machine passed inspection.",
+                "quote": "A certificate is your proof of purchase and warranty in one stamp."
+            },
+            "09": {
+                "tag": "STEP 09 / FEEDBACK OUROBOROS",
+                "title": "Lessons Learned on the Next Job",
+                "twin": "Taking the real-world measurements from today's job and updating your bid template for tomorrow.",
+                "why": "A master builder doesn't start from zero on every build. If a truss design saved 20% labor, that becomes the new standard. Nexus feeds live measurements back into the blueprint, making the system smarter on every run.",
+                "quote": "Recursion isn't magic; it's just learning from experience."
+            },
+            "10": {
+                "tag": "STEP 10 / DELIVERABLE BUNDLE",
+                "title": "The Portable Toolbox in the Trunk",
+                "twin": "A heavy-duty steel toolbox containing every wrench, socket, and gauge needed to get to work.",
+                "why": "You shouldn't have to spend three days assembling a lawnmower from loose screws. You want to pull the cord and mow. Pack bundles all layers into one neat file that unpacks itself and starts on the first crank.",
+                "quote": "A deliverable is handing someone the keys to a running vehicle."
+            }
+        };
+
+        function focusNode(id) {
+            const data = CLASSROOM_DATA[id];
+            if (!data) return;
+            document.getElementById('m-tag').innerText = data.tag;
+            document.getElementById('m-title').innerText = data.title;
+            document.getElementById('m-twin').innerText = data.twin;
+            document.getElementById('m-why').innerText = data.why;
+            document.getElementById('m-quote').innerText = `"${data.quote}"`;
+
+            // Card details
+            if (data.card) {
+                document.getElementById('m-card-name').innerText = `${data.card.id}: ${data.card.name}`;
+                document.getElementById('m-card-badge').innerText = `LVL ${data.card.lvl} ${data.card.rank}`;
+                document.getElementById('m-card-ability').innerText = `Action: ${data.card.ability}`;
+                document.getElementById('m-card-str').innerText = data.card.str;
+                document.getElementById('m-card-agi').innerText = data.card.agi;
+                document.getElementById('m-card-int').innerText = data.card.int;
+                document.getElementById('m-card-xp').innerText = `${data.card.xp} XP (TRAINED)`;
+            }
+            document.getElementById('classroom-modal').classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('classroom-modal').classList.remove('open');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "id": "CARD-03",
+  "name": "The Electric Motor",
+  "category": "EXECUTION",
+  "milestone": "PythonThePYTHON",
+  "trade_twin": "The clean electric motor that converts raw power into exact, deterministic motion",
+  "tagline": "Zero external dependencies. Pure standard library power.",
+  "ability": "Quine Synthesis: Emits self-generating pipeline tools and executes AST validation on its own code.",
+  "rarity": "UNCOMMON",
+  "color_primary": "#eab308",
+  "color_accent": "#ca8a04",
+  "owner": "Founder & Master Craftsman",
+  "cert_id": "CERT-SS2-DEFAULT",
+  "mint_date": "2026-10-29T17:30:16.087798+00:00",
+  "level": 1,
+  "xp": 0,
+  "stats": {
+    "str": 18,
+    "agi": 24,
+    "int": 16
+  },
+  "training_history": [],
+  "lineage": [
+    {
+      "action": "MINT",
+      "timestamp": "2026-10-29T17:30:16.087798+00:00",
+      "owner": "Founder & Master Craftsman",
+      "note": "Initial issue at Apprenticeship Graduation under CERT-SS2-DEFAULT"
+    }
+  ],
+  "hash": "3e336c957e099c66973570ab5552328911f597e740be17e3929ff8eec9d1f1e4"
+}

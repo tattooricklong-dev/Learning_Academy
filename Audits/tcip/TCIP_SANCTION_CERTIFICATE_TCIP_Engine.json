@@ -1,0 +1,51 @@
+{
+  "standard": "TCIP-STD-2026-V1 (Tri-Cameral Invariant Protocol)",
+  "target_path": "C:\\Users\\tatto\\Desktop\\Audits\\TCIP_Engine.py",
+  "target_sha256": "28e0981c7fb05230286cdf2ee6629d80e1d051df506fb2245096b8247009be7e",
+  "tier_evaluated": 2,
+  "timestamp": "2026-10-05T09:49:54.483190+00:00",
+  "architect": {
+    "authority": "Architect",
+    "formal_title": "Syntactic & Structural Authority",
+    "invariant_name": "Invariant of Form",
+    "verdict": "PASS",
+    "confidence": 0.98,
+    "findings": [
+      "Pure Standard Library verified (13 stdlib modules imported).",
+      "Modular structure verified: 6 classes, 1 top-level functions.",
+      "Type annotations present on 1/1 functions."
+    ]
+  },
+  "shadowsmith": {
+    "authority": "Shadowsmith",
+    "formal_title": "Adversarial & Falsification Authority",
+    "invariant_name": "Invariant of Resilience",
+    "verdict": "PASS",
+    "confidence": 0.92,
+    "findings": [
+      "Resilience boundaries verified: 4 try/except blocks active.",
+      "POSIX/Win32 exit codes (0, 130) and signal trap hygiene verified."
+    ]
+  },
+  "arbiter": {
+    "authority": "Arbiter",
+    "formal_title": "Statutory & Boundary Authority",
+    "invariant_name": "Invariant of Confinement",
+    "verdict": "PASS",
+    "confidence": 0.96,
+    "findings": [
+      "Statutory charter verified: Module docstring is explicit (1189 chars).",
+      "Deterministic entry point guard verified (__main__)."
+    ]
+  },
+  "consensus_decision": "SANCTIONED",
+  "holding_baseline_active": false,
+  "cryptographic_seal": "dc9118b3fe7bb0a529abe0ce4a674e38e58ef59e17bf7fa10aff46f0f2d1428b",
+  "governance_metadata": {
+    "audit_latency_ms": 7.478,
+    "clause_1_non_collusion": "ENFORCED",
+    "clause_2_unanimous_sanction": "ENFORCED",
+    "clause_3_holding_baseline": "ENFORCED",
+    "framework": "Sovereign Triad Governance Framework"
+  }
+}

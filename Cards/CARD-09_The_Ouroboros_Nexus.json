@@ -1,0 +1,32 @@
+{
+  "id": "CARD-09",
+  "name": "The Ouroboros Nexus",
+  "category": "RECURSION",
+  "milestone": "NexusTheNEXUS",
+  "trade_twin": "The contractor reviewing last month's actual hours to sharpen next month's bid",
+  "tagline": "The machine that uses its own exhaust to tune the intake.",
+  "ability": "Recursive Feedback Loop: Feeds runtime telemetry directly back into generation prompts.",
+  "rarity": "LEGENDARY",
+  "color_primary": "#ec4899",
+  "color_accent": "#db2777",
+  "owner": "Founder & Master Craftsman",
+  "cert_id": "CERT-SS2-DEFAULT",
+  "mint_date": "2026-10-29T17:30:16.087798+00:00",
+  "level": 1,
+  "xp": 0,
+  "stats": {
+    "str": 22,
+    "agi": 30,
+    "int": 26
+  },
+  "training_history": [],
+  "lineage": [
+    {
+      "action": "MINT",
+      "timestamp": "2026-10-29T17:30:16.087798+00:00",
+      "owner": "Founder & Master Craftsman",
+      "note": "Initial issue at Apprenticeship Graduation under CERT-SS2-DEFAULT"
+    }
+  ],
+  "hash": "741c485f5c09e54ea084b482c75585ec6e234c6874927c6e4f04ce67831f189f"
+}

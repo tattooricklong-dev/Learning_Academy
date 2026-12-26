@@ -1,0 +1,32 @@
+{
+  "id": "CARD-05",
+  "name": "The 800 RPM Governor",
+  "category": "CADENCE",
+  "milestone": "LoopTheLOOP",
+  "trade_twin": "The mechanical flywheel that maintains a calm, steady idle under load",
+  "tagline": "Calm, phase-locked rhythm. Zero Heisenberg overhead.",
+  "ability": "Monotonic Tick: Locks execution to a 1,000ms delta without sleeping in hot loops (<1% CPU).",
+  "rarity": "RARE",
+  "color_primary": "#06b6d4",
+  "color_accent": "#0891b2",
+  "owner": "Founder & Master Craftsman",
+  "cert_id": "CERT-SS2-DEFAULT",
+  "mint_date": "2026-10-29T17:30:16.087798+00:00",
+  "level": 1,
+  "xp": 0,
+  "stats": {
+    "str": 16,
+    "agi": 28,
+    "int": 20
+  },
+  "training_history": [],
+  "lineage": [
+    {
+      "action": "MINT",
+      "timestamp": "2026-10-29T17:30:16.087798+00:00",
+      "owner": "Founder & Master Craftsman",
+      "note": "Initial issue at Apprenticeship Graduation under CERT-SS2-DEFAULT"
+    }
+  ],
+  "hash": "f2a2da419d0b23d18421bf549446c72f68c486a5bf4a3cb224789de92e689f4e"
+}

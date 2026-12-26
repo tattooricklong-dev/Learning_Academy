@@ -1,0 +1,32 @@
+{
+  "id": "CARD-01",
+  "name": "The Aluminum Can",
+  "category": "OBSERVATION",
+  "milestone": "MarkdownTheMARKDOWN",
+  "trade_twin": "Looking at a real physical object and writing down what you see",
+  "tagline": "You cannot compute what you cannot observe.",
+  "ability": "Zero-Jargon Eye: Translates physical artifacts into plain English blueprints with zero syntax noise.",
+  "rarity": "COMMON",
+  "color_primary": "#38bdf8",
+  "color_accent": "#0284c7",
+  "owner": "Founder & Master Craftsman",
+  "cert_id": "CERT-SS2-DEFAULT",
+  "mint_date": "2026-10-29T17:30:16.087798+00:00",
+  "level": 1,
+  "xp": 0,
+  "stats": {
+    "str": 12,
+    "agi": 14,
+    "int": 20
+  },
+  "training_history": [],
+  "lineage": [
+    {
+      "action": "MINT",
+      "timestamp": "2026-10-29T17:30:16.087798+00:00",
+      "owner": "Founder & Master Craftsman",
+      "note": "Initial issue at Apprenticeship Graduation under CERT-SS2-DEFAULT"
+    }
+  ],
+  "hash": "738f682f9518866232dbf000536ab9737d0008be74ae50fed5d0ca28ee16610f"
+}

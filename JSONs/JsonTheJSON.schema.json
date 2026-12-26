@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stalkertools.local/schemas/pipeline_spec.schema.json",
+  "title": "PipelineSpecificationSchema",
+  "description": "Strict JSON Schema validating pipeline specifications matching the JsonTheJSON architecture contract.",
+  "type": "object",
+  "required": [
+    "$schema",
+    "title",
+    "version",
+    "description",
+    "meta",
+    "pipeline_contract",
+    "runtime_configuration",
+    "logging_and_telemetry",
+    "exit_codes",
+    "roadmap_milestones"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri"
+    },
+    "$id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "meta": {
+      "type": "object",
+      "required": ["author", "created_at", "consensus_vote", "principles"],
+      "additionalProperties": false,
+      "properties": {
+        "author": { "type": "string" },
+        "created_at": { "type": "string" },
+        "consensus_vote": { "type": "string" },
+        "principles": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        }
+      }
+    },
+    "pipeline_contract": {
+      "type": "object",
+      "required": ["flow"],
+      "additionalProperties": false,
+      "properties": {
+        "flow": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["stage", "name", "action", "inputs"],
+            "properties": {
+              "stage": { "type": "integer", "minimum": 1 },
+              "name": { "type": "string" },
+              "action": { "type": "string" },
+              "inputs": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "outputs": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "rules": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "supported_formats": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "required": ["extensions", "internal_representation", "target_domain"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "extensions": {
+                      "type": "array",
+                      "items": { "type": "string" },
+                      "minItems": 1
+                    },
+                    "internal_representation": { "type": "string" },
+                    "target_domain": { "type": "string" }
+                  }
+                }
+              },
+              "strategy": { "type": "string" },
+              "halt_conditions": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "artifacts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["name", "path", "format", "purpose"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": { "type": "string" },
+                    "path": { "type": "string" },
+                    "format": { "type": "string" },
+                    "purpose": { "type": "string" }
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "runtime_configuration": {
+      "type": "object",
+      "required": ["defaults", "resource_limits"],
+      "additionalProperties": false,
+      "properties": {
+        "defaults": {
+          "type": "object",
+          "required": [
+            "input_source",
+            "output_dir",
+            "max_steps",
+            "tick_seconds",
+            "log_level",
+            "allowed_input_types"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "input_source": { "type": "string" },
+            "output_dir": { "type": "string" },
+            "max_steps": { "type": "integer", "minimum": 1 },
+            "tick_seconds": { "type": "number", "exclusiveMinimum": 0 },
+            "log_level": {
+              "type": "string",
+              "enum": ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
+            },
+            "allowed_input_types": {
+              "type": "array",
+              "items": { "type": "string" },
+              "minItems": 1
+            }
+          }
+        },
+        "resource_limits": {
+          "type": "object",
+          "required": ["max_memory_mb", "timeout_seconds"],
+          "additionalProperties": false,
+          "properties": {
+            "max_memory_mb": { "type": "integer", "minimum": 1 },
+            "timeout_seconds": { "type": "integer", "minimum": 1 }
+          }
+        }
+      }
+    },
+    "logging_and_telemetry": {
+      "type": "object",
+      "required": ["log_levels", "destinations", "sample_event_schema"],
+      "additionalProperties": false,
+      "properties": {
+        "log_levels": {
+          "type": "object",
+          "required": ["INFO", "WARNING", "ERROR"],
+          "additionalProperties": { "type": "string" }
+        },
+        "destinations": {
+          "type": "object",
+          "required": ["activation", "supervisor", "runtime", "errors"],
+          "additionalProperties": false,
+          "properties": {
+            "activation": { "type": "string" },
+            "supervisor": { "type": "string" },
+            "runtime": { "type": "string" },
+            "errors": { "type": "string" }
+          }
+        },
+        "sample_event_schema": {
+          "type": "object",
+          "required": ["timestamp", "component", "event", "level", "message", "metadata"],
+          "additionalProperties": false,
+          "properties": {
+            "timestamp": { "type": "string" },
+            "component": { "type": "string" },
+            "event": { "type": "string" },
+            "level": { "type": "string" },
+            "message": { "type": "string" },
+            "metadata": {
+              "type": "object",
+              "required": ["step", "elapsed_ms", "status"],
+              "additionalProperties": false,
+              "properties": {
+                "step": { "type": "integer" },
+                "elapsed_ms": { "type": "number" },
+                "status": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "exit_codes": {
+      "type": "object",
+      "required": ["0", "1", "2", "3", "130"],
+      "additionalProperties": {
+        "type": "object",
+        "required": ["classification", "cause"],
+        "additionalProperties": false,
+        "properties": {
+          "classification": { "type": "string" },
+          "cause": { "type": "string" }
+        }
+      }
+    },
+    "roadmap_milestones": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["phase", "name", "acceptance"],
+        "additionalProperties": false,
+        "properties": {
+          "phase": { "type": "integer", "minimum": 1 },
+          "name": { "type": "string" },
+          "acceptance": { "type": "string" }
+        }
+      }
+    }
+  }
+}

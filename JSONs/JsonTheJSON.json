@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stalkertools.local/schemas/pipeline_spec.v1.json",
+  "title": "Computational Biology Data Pipeline System Specification",
+  "version": "1.0.17",
+  "description": "Deterministic blueprint and execution contract for biological data ingestion, validation, transformation, and supervisor execution.",
+  "meta": {
+    "author": "Iron Triad Architecture",
+    "created_at": "2026-10-04T12:00:00Z",
+    "consensus_vote": "3/0 Unanimous",
+    "principles": [
+      "Zero external telemetry dependencies",
+      "Deterministic resource boundaries",
+      "Strict schema contracts and fail-fast validation"
+    ],
+    "last_recursion_sync": "2026-10-20T23:42:09.418951+00:00",
+    "last_session_id": "HANDOFF-1792539729",
+    "verified_jitter_us": 0.0,
+    "verified_total_ms": 662.23
+  },
+  "pipeline_contract": {
+    "flow": [
+      {
+        "stage": 1,
+        "name": "Ingest",
+        "action": "stage_file",
+        "inputs": [
+          "source_path",
+          "remote_uri"
+        ],
+        "outputs": [
+          "scratch_file",
+          "sha256_hash"
+        ],
+        "rules": [
+          "Verify filesystem read permissions",
+          "Compute immutable SHA-256 digest",
+          "Reject missing, empty, or unreadable files immediately"
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Validate",
+        "action": "inspect_format",
+        "inputs": [
+          "scratch_file",
+          "file_type"
+        ],
+        "outputs": [
+          "validation_verdict",
+          "diagnostics"
+        ],
+        "supported_formats": {
+          "FASTA": {
+            "extensions": [
+              ".fasta",
+              ".fa"
+            ],
+            "internal_representation": "List[SequenceRecord]",
+            "target_domain": "Genomic & Proteomic sequences"
+          },
+          "Tabular": {
+            "extensions": [
+              ".csv",
+              ".tsv"
+            ],
+            "internal_representation": "List[Dict[str, Any]]",
+            "target_domain": "Expression & Assay data"
+          },
+          "Structure": {
+            "extensions": [
+              ".pdb",
+              ".cif"
+            ],
+            "internal_representation": "StructureMetadata",
+            "target_domain": "3D Atomic coordinates"
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "name": "Transform",
+        "action": "parse_to_normalized_schema",
+        "inputs": [
+          "scratch_file",
+          "file_type"
+        ],
+        "outputs": [
+          "outputs/transformed_data.json"
+        ],
+        "strategy": "Stream parser into memory-bounded typed records"
+      },
+      {
+        "stage": 4,
+        "name": "Simulate_Supervise",
+        "action": "execute_node_loop",
+        "inputs": [
+          "transformed_data",
+          "runtime_config"
+        ],
+        "outputs": [
+          "node_states",
+          "telemetry_ticks"
+        ],
+        "halt_conditions": [
+          "max_steps_reached",
+          "operator_signal_sigint"
+        ]
+      },
+      {
+        "stage": 5,
+        "name": "Emit",
+        "action": "write_artifacts",
+        "inputs": [
+          "pipeline_state",
+          "diagnostics"
+        ],
+        "artifacts": [
+          {
+            "name": "Validation Report",
+            "path": "outputs/validation_result.json",
+            "format": "JSON",
+            "purpose": "Pre-flight pass/fail verdict with diagnostic error traces"
+          },
+          {
+            "name": "Transformed Summary",
+            "path": "outputs/transformed_data.json",
+            "format": "JSON",
+            "purpose": "Normalized internal schema payloads ready for downstream jobs"
+          },
+          {
+            "name": "Runtime Summary",
+            "path": "outputs/run_summary.json",
+            "format": "JSON",
+            "purpose": "Step count, wall clock time, node status, and exit codes"
+          }
+        ]
+      }
+    ]
+  },
+  "runtime_configuration": {
+    "defaults": {
+      "input_source": "data/input/sample.fasta",
+      "output_dir": "outputs/",
+      "max_steps": 1000,
+      "tick_seconds": 0.1,
+      "log_level": "INFO",
+      "allowed_input_types": [
+        "FASTA",
+        "CSV",
+        "TSV",
+        "PDB"
+      ]
+    },
+    "resource_limits": {
+      "max_memory_mb": 512,
+      "timeout_seconds": 60
+    }
+  },
+  "logging_and_telemetry": {
+    "log_levels": {
+      "INFO": "Startup, shutdown, node transitions, and step milestones",
+      "WARNING": "Recoverable anomalies and non-fatal transient issues",
+      "ERROR": "Unhandled exceptions, parser failures, and aborts"
+    },
+    "destinations": {
+      "activation": "logs/activation.log",
+      "supervisor": "logs/supervisor.log",
+      "runtime": "logs/runtime.log",
+      "errors": "logs/errors.log"
+    },
+    "sample_event_schema": {
+      "timestamp": "2026-10-04T12:00:00.000Z",
+      "component": "supervisor",
+      "event": "TICK_COMPLETE",
+      "level": "INFO",
+      "message": "Step 42 executed without state divergence.",
+      "metadata": {
+        "step": 42,
+        "elapsed_ms": 14.2,
+        "status": "HEALTHY"
+      }
+    }
+  },
+  "exit_codes": {
+    "0": {
+      "classification": "Success",
+      "cause": "Pipeline completed full workflow through Stage 5"
+    },
+    "1": {
+      "classification": "Input/Validation Failure",
+      "cause": "File missing, access denied, or schema signature check failed"
+    },
+    "2": {
+      "classification": "Transformation Error",
+      "cause": "Corrupted token stream, malformed sequence, or parser truncation"
+    },
+    "3": {
+      "classification": "Resource Limit Exceeded",
+      "cause": "Memory cap breached (>512MB) or step execution timed out"
+    },
+    "130": {
+      "classification": "Interrupted",
+      "cause": "Process cleanly aborted by operator signal (SIGINT / Ctrl+C)"
+    }
+  },
+  "roadmap_milestones": [
+    {
+      "phase": 1,
+      "name": "Validate One File",
+      "acceptance": "Deterministic pass/fail verdict printed to stdout with SHA-256 verification"
+    },
+    {
+      "phase": 2,
+      "name": "Transform and Save Results",
+      "acceptance": "FASTA/CSV/PDB parsed to normalized JSON outputs in outputs/"
+    },
+    {
+      "phase": 3,
+      "name": "Run the Supervisor Loop",
+      "acceptance": "Controlled tick step loops with clean shutdown on max_steps or SIGINT"
+    },
+    {
+      "phase": 4,
+      "name": "Ship a Dependable V1",
+      "acceptance": "CLI commands (ingest, validate, transform) with unit/integration test coverage"
+    },
+    {
+      "phase": 5,
+      "name": "Future Expansion",
+      "acceptance": "Remote S3/HTTPS retrieval, multi-file batch streaming, and web dashboards"
+    }
+  ]
+}

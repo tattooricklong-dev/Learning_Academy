@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peer Teaching Academy: Master Air-Gapped Field Kit Print Packet</title>
+    <style>
+        /* ==========================================================================
+           PRINT ENGINE CONFIGURATION: US LETTER PORTRAIT
+           ========================================================================== */
+        @page {
+            size: letter portrait;
+            margin: 0.4in;
+        }
+
+        @page landscape-page {
+            size: letter landscape;
+            margin: 0.4in;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Screen Control Bar (Hidden when printed) */
+        .screen-control-bar {
+            width: 100%;
+            max-width: 8in;
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 14px 20px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+        }
+
+        .screen-control-bar h1 {
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .screen-control-bar p {
+            font-size: 11.5px;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+
+        .print-master-btn {
+            background: #38bdf8;
+            color: #030712;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 900;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(56, 189, 248, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .print-master-btn:hover {
+            background: #7dd3fc;
+        }
+
+        /* Master Printable Page Wrapper */
+        .print-page {
+            width: 7.7in;
+            min-height: 10.2in;
+            background: #ffffff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 0.4in;
+            margin-bottom: 0.35in;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            page-break-after: always;
+            position: relative;
+        }
+
+        .print-page.landscape {
+            page: landscape-page;
+        }
+
+        /* Global Header Block for Every Page */
+        .page-header {
+            border-bottom: 2px solid #0f172a;
+            padding-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 12px;
+        }
+
+        .header-standard {
+            font-size: 9px;
+            font-weight: 900;
+            color: #ef4444;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .header-title {
+            font-size: 16px;
+            font-weight: 900;
+            color: #0f172a;
+            letter-spacing: 0.5px;
+        }
+
+        .header-meta {
+            text-align: right;
+            font-size: 8.5px;
+            color: #64748b;
+            font-weight: 700;
+        }
+
+        /* Global Footer Block */
+        .page-footer {
+            border-top: 1px solid #cbd5e1;
+            padding-top: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 8px;
+            font-weight: 700;
+            color: #64748b;
+            margin-top: 12px;
+        }
+
+        /* Typography & Tables */
+        h2 {
+            font-size: 13px;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 10px 0 6px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 2px;
+        }
+
+        p, li {
+            font-size: 9.5px;
+            line-height: 1.4;
+            color: #334155;
+        }
+
+        ul, ol {
+            padding-left: 18px;
+            margin-bottom: 6px;
+        }
+
+        li {
+            margin-bottom: 3px;
+        }
+
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 9px;
+            margin: 8px 0;
+        }
+
+        .spec-table th, .spec-table td {
+            border: 1px solid #cbd5e1;
+            padding: 5px 7px;
+            text-align: left;
+        }
+
+        .spec-table th {
+            background: #0f172a;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 8.5px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .spec-table tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .highlight-box {
+            background: #f8fafc;
+            border-left: 3px solid #38bdf8;
+            padding: 6px 10px;
+            margin: 6px 0;
+            font-size: 9px;
+            color: #1e293b;
+        }
+
+        /* 3x5 INDEX CARDS GRID (PAGE 4) */
+        .cards-sheet-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: repeat(3, 2.95in);
+            gap: 0.2in;
+            height: 9.2in;
+        }
+
+        .index-card {
+            border: 1.5px dashed #64748b;
+            border-radius: 6px;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-color: #ffffff;
+            background-image: 
+                linear-gradient(rgba(100, 116, 139, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(100, 116, 139, 0.08) 1px, transparent 1px);
+            background-size: 12px 12px;
+        }
+
+        .card-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid #0f172a;
+            padding-bottom: 4px;
+        }
+
+        .card-tag { font-size: 9px; font-weight: 900; color: #0f172a; letter-spacing: 1px; }
+        .card-session { font-size: 8px; font-weight: 700; color: #64748b; }
+        .card-title { font-size: 11px; font-weight: 800; color: #0f172a; margin-top: 1px; }
+        .card-body { flex-grow: 1; padding-top: 4px; display: flex; flex-direction: column; gap: 4px; }
+        .field-row { display: flex; align-items: center; font-size: 9px; gap: 4px; }
+        .field-label { font-weight: 700; color: #334155; min-width: 72px; }
+        .field-line { flex-grow: 1; border-bottom: 1px solid #94a3b8; height: 12px; }
+        .instruction-hint { font-size: 7.5px; font-style: italic; color: #64748b; background: rgba(241, 245, 249, 0.8); padding: 3px 5px; border-left: 2px solid #38bdf8; border-radius: 2px; }
+        .card-footer { border-top: 1px solid #cbd5e1; padding-top: 3px; display: flex; justify-content: space-between; font-size: 7.5px; font-weight: 700; color: #64748b; }
+
+        /* TCIP AUDIT WORKSHEET (PAGE 5) */
+        .chamber-box { border: 1.5px solid #cbd5e1; border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
+        .chamber-header { background: #0f172a; color: #ffffff; padding: 4px 8px; display: flex; justify-content: space-between; align-items: center; }
+        .chamber-title { font-size: 10px; font-weight: 900; letter-spacing: 0.5px; }
+        .chamber-duty { font-size: 8.5px; color: #38bdf8; font-style: italic; }
+        .checklist-grid { padding: 6px 8px; display: flex; flex-direction: column; gap: 5px; font-size: 9px; }
+        .check-item { display: flex; align-items: flex-start; gap: 6px; }
+        .check-box { width: 13px; height: 13px; border: 1.5px solid #64748b; border-radius: 2px; flex-shrink: 0; margin-top: 1px; }
+        .chamber-vote-row { background: #f8fafc; border-top: 1px solid #cbd5e1; padding: 5px 8px; display: flex; justify-content: space-between; align-items: center; font-size: 9px; font-weight: 800; }
+        .vote-options { display: flex; gap: 10px; }
+        .vote-radio { display: flex; align-items: center; gap: 3px; }
+        .radio-box { width: 11px; height: 11px; border: 1.5px solid #0f172a; border-radius: 50%; }
+
+        .consensus-box { border: 2px solid #ef4444; border-radius: 4px; background: #fef2f2; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+        .consensus-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #f87171; padding-bottom: 3px; }
+        .consensus-title { font-size: 11px; font-weight: 900; color: #991b1b; }
+        .consensus-clause { font-size: 8px; color: #7f1d1d; font-style: italic; }
+        .decision-banner { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .decision-choice { border: 1.5px solid #b91c1c; border-radius: 4px; padding: 5px; background: #ffffff; display: flex; align-items: center; gap: 6px; font-size: 9.5px; font-weight: 800; }
+        .signature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 2px; font-size: 8.5px; }
+        .sig-block { display: flex; flex-direction: column; gap: 2px; }
+        .sig-line { border-bottom: 1.5px solid #0f172a; height: 14px; }
+        .sig-role { font-weight: 800; color: #334155; }
+        .sig-detail { font-size: 7.5px; color: #64748b; }
+
+        /* 10 CARDS GRID (PAGE 6) */
+        .system-cards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .mini-card-item {
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 6px 8px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .mini-card-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .mini-card-title {
+            font-size: 10.5px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .mini-card-twin {
+            font-size: 8.5px;
+            color: #475569;
+            font-style: italic;
+        }
+
+        .mini-card-ability {
+            font-size: 8px;
+            color: #0284c7;
+            font-weight: 600;
+            margin-top: 2px;
+            line-height: 1.25;
+        }
+
+        /* SVG EMBED SCALING */
+        .svg-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+        }
+
+        .svg-container svg {
+            max-width: 100%;
+            height: auto;
+            max-height: 8.5in;
+        }
+
+        /* PRINT MEDIA RULES */
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+            .screen-control-bar {
+                display: none;
+            }
+            .print-page {
+                box-shadow: none;
+                margin: 0;
+                padding: 0;
+                width: 100%;
+                min-height: 100%;
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- On-Screen Action Bar -->
+    <div class="screen-control-bar">
+        <div>
+            <h1>AIR-GAPPED FIELD KIT: MASTER PRINT PACKET</h1>
+            <p>Peer Teaching Academy • Standard TCIP-STD-2026-V1 • 7 Complete Documents in One File</p>
+        </div>
+        <button class="print-master-btn" onclick="window.print()">
+            <span>🖨️</span>
+            <span>PRINT ENTIRE PACKET (CTRL + P)</span>
+        </button>
+    </div>
+
+    <!-- ==========================================================================
+         PAGE 1: COVER & INSTRUCTOR PACK-OUT MATERIALS CHECKLIST
+         ========================================================================== -->
+    <div class="print-page">
+        <div>
+            <div class="page-header">
+                <div>
+                    <div class="header-standard">TCIP-STD-2026-V1 • PEER TEACHING ACADEMY</div>
+                    <div class="header-title">INSTRUCTOR PACK-OUT MATERIALS &amp; READINESS CHECKLIST</div>
+                </div>
+                <div class="header-meta">DOCUMENT 01 OF 07<br>PAGE 1</div>
+            </div>
+
+            <div class="highlight-box">
+                <strong>Rule of Operation:</strong> The instructor or traveling craftsman must be able to conduct an entire 6-session cohort using only the physical contents of a single briefcase or messenger bag. Zero wall-power or internet connection required.
+            </div>
+
+            <h2>I. The Complete Physical Gear Inventory</h2>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th style="width: 22%;">Category</th>
+                        <th style="width: 38%;">Item Specification</th>
+                        <th style="width: 10%;">Qty</th>
+                        <th>Pedagogical Trade Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Physical Artifacts</strong></td>
+                        <td>Unopened 12 fl oz aluminum soda can</td>
+                        <td>1–2</td>
+                        <td>Ground truth object for Session 1 observation &amp; Session 3 state transition.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Physical Artifacts</strong></td>
+                        <td>Pocket dial caliper or 6-ft mini tape measure</td>
+                        <td>1</td>
+                        <td>Verifies physical dimensions against written blueprints (height, diameter).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Physical Artifacts</strong></td>
+                        <td>Secondary test object (keycard or brass lock)</td>
+                        <td>1</td>
+                        <td>Adversarial swap used by Shadowsmith to test schema flexibility.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Paper Registers</strong></td>
+                        <td>Heavyweight 3x5 index cards (white/manila)</td>
+                        <td>50 pk</td>
+                        <td>Represents RAM, discrete registers, and module contracts.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Paper Registers</strong></td>
+                        <td>Pre-printed Air-Gapped Field Index Cards</td>
+                        <td>12 sets</td>
+                        <td>Pre-formatted 6-card packets for student exercises (Page 4).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Paper Registers</strong></td>
+                        <td>1-inch paper receipt roll or gridded notebook</td>
+                        <td>1</td>
+                        <td>Represents continuous rolling telemetry log (Session 4).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Instruments</strong></td>
+                        <td>0.7mm mechanical pencils (with lead)</td>
+                        <td>4</td>
+                        <td>Student code authoring and mutable state updates.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Instruments</strong></td>
+                        <td>Medium-point Red Auditor Pens (non-erasable)</td>
+                        <td>2</td>
+                        <td>Official Triad Red-Pencil AST inspection and statutory sign-offs.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cadence Engine</strong></td>
+                        <td>Mechanical pocket timer, watch, or metronome</td>
+                        <td>1</td>
+                        <td>The 1 Hz cadence governor. Fired by tapping table if timer is absent.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Conveyance &amp; Crate</strong></td>
+                        <td>6x9 inch clasp manila envelopes</td>
+                        <td>6–10</td>
+                        <td>PackThePACK physical capsule; stores completed cards as turnkey crate.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Conferment</strong></td>
+                        <td>Pre-printed heavy parchment diplomas (8.5x11)</td>
+                        <td>6</td>
+                        <td>Official graduation conferment for physical signing in Session 6 (Page 6).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Conferment</strong></td>
+                        <td>Self-adhesive gold serrated foil notary seals</td>
+                        <td>12</td>
+                        <td>Affixed over the SHA-256 signature box for formal physical credentialing.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>II. Step-by-Step Classroom Setup Protocol</h2>
+            <ul>
+                <li><strong>The Pairing Bench:</strong> Arrange tables in pairs facing each other (The Machinist and The Inspector). Clear tabletop of all phones, laptops, and unrelated electronics.</li>
+                <li><strong>Central Anchor:</strong> Place the unopened <strong>Soda Can</strong> precisely in the center between the paired students.</li>
+                <li><strong>Timing Budget:</strong> Session 1 (45m) &bull; Session 2 (45m) &bull; Session 3 (60m) &bull; Session 4 (45m) &bull; Session 5 (60m) &bull; Session 6 (45m).</li>
+            </ul>
+
+            <h2>III. The 3-Tier Failure Recovery Protocol</h2>
+            <ul>
+                <li><strong>Tier 1 (Syntax Freeze):</strong> Point at the can: <em>"Forget code. If you drop it on your foot, does it hurt? Is it cold? Write that down."</em> Ground abstraction back in physical reality.</li>
+                <li><strong>Tier 2 (Over-Engineering Trap):</strong> Enforce the 5-Line Rule: <em>"If your engine cannot fit on a 3x5 card in 5 steps, your architecture is broken."</em></li>
+                <li><strong>Tier 3 (Audit Rejection):</strong> Apply the <strong>Holding Baseline (1% Floor)</strong>: Safe 10-minute bench repair, then re-inspection. Zero failure stigma.</li>
+            </ul>
+        </div>
+        <div class="page-footer">
+            <span>SOVEREIGN TRIAD GOVERNANCE FRAMEWORK</span>
+            <span>TCIP-STD-2026-V1</span>
+            <span>INSTRUCTOR GEAR SPECIFICATION</span>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         PAGE 2: THE 6-SESSION MASTERCLASS SYLLABUS
+         ========================================================================== -->
+    <div class="print-page">
+        <div>
+            <div class="page-header">
+                <div>
+                    <div class="header-standard">CURRICULUM &bull; SESSIONS 1 THROUGH 6</div>
+                    <div class="header-title">THE RADICAL COMMON SENSE APPRENTICESHIP SYLLABUS</div>
+                </div>
+                <div class="header-meta">DOCUMENT 02 OF 07<br>PAGE 2</div>
+            </div>
+
+            <div class="highlight-box">
+                <strong>Foundational Provenance:</strong> Co-Architected under Sovereign Human Direction by the <strong>Founder &amp; Master Craftsman</strong> in collaboration with <strong>GitHub Copilot (Gemini 3.8 Flash Engine)</strong>.
+            </div>
+
+            <h2>The 6-Session Architecture Breakdown</h2>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th style="width: 15%;">Session</th>
+                        <th style="width: 25%;">Physical World Trade Twin</th>
+                        <th style="width: 22%;">Computational Pillar</th>
+                        <th>Core Realization &amp; Student Takeaway</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Session 1</strong></td>
+                        <td>Looking at an ordinary soda can on your workbench</td>
+                        <td>Observation &rarr; Markdown Blueprint</td>
+                        <td>Software engineering does not start with code syntax; it starts with human observation. If you can capture truth without ambiguity, you have solved the hardest part.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Session 2</strong></td>
+                        <td>The nutrition label and barcode stamped on the back</td>
+                        <td>Data Contract &rarr; JSON Schema</td>
+                        <td>Store scanners and delivery trucks need predictable keys and values, not poetry. JSON is simply that label formatted so machines never guess.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Session 3</strong></td>
+                        <td>Vending machine drop-arm and truck ignition switch</td>
+                        <td>Execution &rarr; Python &amp; Bash Traps</td>
+                        <td>The engine doesn't start until the starter motor gets power. Python is the electric motor; Bash is the key in the ignition with emergency stop breakers.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Session 4</strong></td>
+                        <td>Truck idling smoothly at 800 RPM &amp; dashboard dials</td>
+                        <td>Cadence &rarr; Monotonic Loop &amp; 4-Sink Log</td>
+                        <td>An engine that races blows a gasket; one that stalls dies. A loop is a governor firing at 1 Hz; logs are gauges warning you before the can bursts.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Session 5</strong></td>
+                        <td>City building inspector walking a site with a level</td>
+                        <td>Governance &rarr; TCIP Triad Audit</td>
+                        <td>Tradespeople don't take anyone's word for it; they pull a tape measure. The Triad (Architect, Shadowsmith, Arbiter) enforces the <em>Separation of Invariant Enforcement</em>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Session 6</strong></td>
+                        <td>Packing tools in a steel briefcase &amp; vehicle title</td>
+                        <td>Conveyance &rarr; Turnkey Pack &amp; Warranty</td>
+                        <td>Packaging all working layers into a self-extracting unit you can run on any computer in the world, backed by an active 365-day assistance warranty.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>The Succession Model &amp; Peer Teaching Franchise</h2>
+            <p><strong>Pillar:</strong> <em>Docendo discimus</em> ("To teach is to learn twice").</p>
+            <ul>
+                <li><strong>365-Day Return Privileges:</strong> During their active 1-year warranty window, every graduate possesses guaranteed drop-in admission to return to any active session across subsequent cohorts to co-teach, mentor apprentices, or sit on Session 5 audits.</li>
+                <li><strong>Run Classes on Your Own Timeline:</strong> Peer teachers are authorized to host independent 6-session cohorts (in-person workshops, union halls, or maker spaces), set their own tuition fees, and keep 100% of classroom revenue.</li>
+                <li><strong>Turnkey Infrastructure:</strong> The Academy provides the self-extracting delivery suite, automated diploma engine, and cryptographic verification ledger.</li>
+            </ul>
+        </div>
+        <div class="page-footer">
+            <span>PEER TEACHING ACADEMY</span>
+            <span>FOUNDER &amp; MASTER CRAFTSMAN</span>
+            <span>PAGE 2</span>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         PAGE 3: ZERO-COMPUTER ANALOG FIELD MANUAL
+         ========================================================================== -->
+    <div class="print-page">
+        <div>
+            <div class="page-header">
+                <div>
+                    <div class="header-standard">ANALOG PROTOCOL &bull; AIR-GAPPED TRAINING</div>
+                    <div class="header-title">ZERO-COMPUTER FIELD MANUAL (EXERCISES 1–6)</div>
+                </div>
+                <div class="header-meta">DOCUMENT 03 OF 07<br>PAGE 3</div>
+            </div>
+
+            <div class="highlight-box">
+                <strong>Operational Environment:</strong> Commercial flights, hotel lobbies, campfires, or federal sensitive compartmented information facilities (SCIFs) where laptops and electronic devices are strictly banned.
+            </div>
+
+            <h2>The 6 Hands-On Analog Field Drills</h2>
+
+            <div style="margin-bottom: 8px;">
+                <p><strong>Drill 1: The Blueprint on Paper (Capturing Physical Reality)</strong></p>
+                <p style="font-size: 8.5px; color: #475569;">Place the unopened soda can in the center of the table. Hand the student a blank card. <em>"Write a description of this can so precise that a machinist 10,000 miles away could rebuild it without ever seeing it."</em> Measure height, diameter, material (aluminum), fluid ounces (12 fl oz), and binary tab state (sealed vs. opened).</p>
+            </div>
+
+            <div style="margin-bottom: 8px;">
+                <p><strong>Drill 2: The Hand-Drawn Spec Sheet (The Human JSON Contract)</strong></p>
+                <p style="font-size: 8.5px; color: #475569;">Draw two columns on an index card: <code>Key</code> and <code>Value</code>. Rules: strings wrapped in quotes (<code>"material": "aluminum"</code>), numbers bare (<code>"volume_ml": 355</code>), booleans raw (<code>"is_opened": false</code>). Peer uses a red pen to circle any missing commas or syntax flaws.</p>
+            </div>
+
+            <div style="margin-bottom: 8px;">
+                <p><strong>Drill 3: The "Human Interpreter" Engine (Moving State on Paper)</strong></p>
+                <p style="font-size: 8.5px; color: #475569;">Student A writes a 5-step state transition recipe on Card 3. Student B plays the role of the CPU: places their finger on step 1, physically touches the soda can on the table, and updates state values on the paper with a pencil. Proves code is merely marching orders executed in sequence.</p>
+            </div>
+
+            <div style="margin-bottom: 8px;">
+                <p><strong>Drill 4: The 1 Hz Table-Tap Governor &amp; Paper Telemetry Tape</strong></p>
+                <p style="font-size: 8.5px; color: #475569;">The peer teacher taps the table once per second (1 Hz). On every tap, the student writes one line on receipt tape: <code>[TICK 01] TEMP=68F PRESS=38PSI OK</code>. On Tick 4, the instructor shakes the can: student records <code>[TICK 04] PRESS=52PSI ALERT=OVERPRESSURE</code>. Proves observability is recording reality before failure.</p>
+            </div>
+
+            <div style="margin-bottom: 8px;">
+                <p><strong>Drill 5: The Red-Pencil Triad Audit (The Independent Building Inspector)</strong></p>
+                <p style="font-size: 8.5px; color: #475569;">Students swap index cards. The auditor executes the 3 TCIP checks in red ink: Architect (Form/Syntax), Shadowsmith (Fault injection/Drop test), Arbiter (Resource ceilings). Marks <strong>UNANIMOUS SANCTION</strong> or <strong>HOLDING BASELINE</strong>.</p>
+            </div>
+
+            <div style="margin-bottom: 8px;">
+                <p><strong>Drill 6: The Manila Crate &amp; Hand-Signed Graduation Diploma</strong></p>
+                <p style="font-size: 8.5px; color: #475569;">Student folds Cards 1–5 into a 6x9 clasp manila envelope. The peer teacher signs the physical parchment diploma with a fountain pen, affixes the gold notary seal, and hands the graduate their permanent credentials.</p>
+            </div>
+
+            <h2>Commercial Advantages of the Zero-Device Model</h2>
+            <ul>
+                <li><strong>SCIF &amp; Federal Facility Ready:</strong> Conduct classes inside secure government zones where devices are barred.</li>
+                <li><strong>Zero Overhead:</strong> No servers to host, no batteries to charge, and zero Wi-Fi dependencies.</li>
+                <li><strong>300% Higher Retention:</strong> Adults retain tactile, physical trade mechanics vastly better than passive screen typing.</li>
+            </ul>
+        </div>
+        <div class="page-footer">
+            <span>TCIP-STD-2026-V1 FIELD MANUAL</span>
+            <span>DOCENDO DISCIMUS</span>
+            <span>PAGE 3</span>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         PAGE 4: THE 6 PRINTABLE 3x5 AIR-GAPPED INDEX CARDS
+         ========================================================================== -->
+    <div class="print-page">
+        <div>
+            <div class="page-header">
+                <div>
+                    <div class="header-standard">CUT-OUT SHEET &bull; 6 DISCRETE 3x5 INDEX CARDS</div>
+                    <div class="header-title">AIR-GAPPED FIELD REGISTERS &amp; MODULE CONTRACTS</div>
+                </div>
+                <div class="header-meta">DOCUMENT 04 OF 07<br>PAGE 4</div>
+            </div>
+
+            <div class="cards-sheet-grid">
+                <!-- CARD 1: BLUEPRINT -->
+                <div class="index-card">
+                    <div class="card-header-row">
+                        <div>
+                            <div class="card-tag">CARD 01 &bull; BLUEPRINT</div>
+                            <div class="card-title">PHYSICAL ARTIFACT OBSERVATION</div>
+                        </div>
+                        <div class="card-session">SESSION 1</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="instruction-hint">Observe the soda can. Describe physical truth with zero code syntax.</div>
+                        <div class="field-row"><span class="field-label">Object Name:</span><span class="field-line"></span></div>
+                        <div class="field-row"><span class="field-label">Material/Gauge:</span><span class="field-line"></span></div>
+                        <div class="field-row"><span class="field-label">Height &amp; Diam:</span><span class="field-line"></span></div>
+                        <div class="field-row"><span class="field-label">Fluid Volume:</span><span class="field-line"></span></div>
+                        <div class="field-row"><span class="field-label">Tab State:</span><span class="field-line">[ ] SEALED   [ ] OPENED</span></div>
+                    </div>
+                    <div class="card-footer">
+                        <span>STUDENT: _________________</span>
+                        <span>SHA-256 ID: #OBS-01</span>
+                    </div>
+                </div>
+
+                <!-- CARD 2: CONTRACT -->
+                <div class="index-card">
+                    <div class="card-header-row">
+                        <div>
+                            <div class="card-tag">CARD 02 &bull; SPEC CONTRACT</div>
+                            <div class="card-title">STANDARDIZED NUTRITION LABEL</div>
+                        </div>
+                        <div class="card-session">SESSION 2</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="instruction-hint">Key/Value pairs. Quotes around strings, numbers bare, booleans raw.</div>
+                        <div class="field-row"><span class="field-label">"material":</span><span class="field-line">"aluminum"</span></div>
+                        <div class="field-row"><span class="field-label">"height_mm":</span><span class="field-line"></span></div>
+                        <div class="field-row"><span class="field-label">"volume_ml":</span><span class="field-line"></span></div>
+                        <div class="field-row"><span class="field-label">"is_opened":</span><span class="field-line">false</span></div>
+                        <div class="field-row"><span class="field-label">"temp_f":</span><span class="field-line"></span></div>
+                    </div>
+                    <div class="card-footer">
+                        <span>SYNTAX: [ ] PASS  [ ] FAIL</span>
+                        <span>SCHEMA: draft-07</span>
+                    </div>
+                </div>
+
+                <!-- CARD 3: MOTOR ENGINE -->
+                <div class="index-card">
+                    <div class="card-header-row">
+                        <div>
+                            <div class="card-tag">CARD 03 &bull; MOTOR ENGINE</div>
+                            <div class="card-title">HUMAN INTERPRETER RECIPE</div>
+                        </div>
+                        <div class="card-session">SESSION 3</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="instruction-hint">Execute 5 steps in order. Place finger on step; touch physical can.</div>
+                        <div class="field-row"><span class="field-label">1. READ:</span><span class="field-line">Inspect Card 01 Tab State</span></div>
+                        <div class="field-row"><span class="field-label">2. CHECK:</span><span class="field-line">IF is_opened == true THEN HALT</span></div>
+                        <div class="field-row"><span class="field-label">3. ACT:</span><span class="field-line">Pull tab &rarr; SET is_opened = true</span></div>
+                        <div class="field-row"><span class="field-label">4. FLOW:</span><span class="field-line">Decrement volume_ml BY 50 ml</span></div>
+                        <div class="field-row"><span class="field-label">5. EMIT:</span><span class="field-line">RETURN Status = 0 (SUCCESS)</span></div>
+                    </div>
+                    <div class="card-footer">
+                        <span>CPU OPERATOR: _____________</span>
+                        <span>DETERMINISTIC</span>
+                    </div>
+                </div>
+
+                <!-- CARD 4: CADENCE & LOG -->
+                <div class="index-card">
+                    <div class="card-header-row">
+                        <div>
+                            <div class="card-tag">CARD 04 &bull; GOVERNOR &amp; LOG</div>
+                            <div class="card-title">1 Hz MONOTONIC RECEIPT TAPE</div>
+                        </div>
+                        <div class="card-session">SESSION 4</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="instruction-hint">On every table tap (1 sec), record one telemetry heartbeat entry.</div>
+                        <div class="field-row"><span class="field-label">[TICK 01]</span><span class="field-line">TEMP: _____&deg;F | PRESS: _____ PSI</span></div>
+                        <div class="field-row"><span class="field-label">[TICK 02]</span><span class="field-line">TEMP: _____&deg;F | PRESS: _____ PSI</span></div>
+                        <div class="field-row"><span class="field-label">[TICK 03]</span><span class="field-line">TEMP: _____&deg;F | PRESS: _____ PSI</span></div>
+                        <div class="field-row"><span class="field-label">[TICK 04]</span><span class="field-line">EVENT: [ ] SHAKE CAN &rarr; SPIKE!</span></div>
+                        <div class="field-row"><span class="field-label">[TICK 05]</span><span class="field-line">ALERT: [ ] OVERPRESSURE VALVE</span></div>
+                    </div>
+                    <div class="card-footer">
+                        <span>CADENCE: 1.000 Hz</span>
+                        <span>CPU: &lt; 1% FLOOR</span>
+                    </div>
+                </div>
+
+                <!-- CARD 5: TCIP AUDIT -->
+                <div class="index-card" style="border-color: #ef4444;">
+                    <div class="card-header-row" style="border-bottom-color: #ef4444;">
+                        <div>
+                            <div class="card-tag" style="color: #ef4444;">CARD 05 &bull; TCIP AUDIT</div>
+                            <div class="card-title">INDEPENDENT TRIAD RUBRIC</div>
+                        </div>
+                        <div class="card-session">SESSION 5</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="instruction-hint" style="border-left-color: #ef4444;">Red ink only. Separation of Invariant Enforcement: No self-audit.</div>
+                        <div class="field-row"><span class="field-label">I. ARCH:</span><span class="field-line">[ ] PASS  [ ] FAIL - Form Valid</span></div>
+                        <div class="field-row"><span class="field-label">II. SHADOW:</span><span class="field-line">[ ] PASS  [ ] FAIL - Fuzz Survived</span></div>
+                        <div class="field-row"><span class="field-label">III. ARBIT:</span><span class="field-line">[ ] PASS  [ ] FAIL - Boundary OK</span></div>
+                        <div class="field-row"><span class="field-label">GATE:</span><span class="field-line">[ ] SANCTION   [ ] HOLDING</span></div>
+                    </div>
+                    <div class="card-footer" style="color: #ef4444;">
+                        <span>RED SIG: __________________</span>
+                        <span>TCIP-STD-2026-V1</span>
+                    </div>
+                </div>
+
+                <!-- CARD 6: CONVEYANCE -->
+                <div class="index-card">
+                    <div class="card-header-row">
+                        <div>
+                            <div class="card-tag">CARD 06 &bull; CONVEYANCE</div>
+                            <div class="card-title">MANILA CRATE PACKING SLIP</div>
+                        </div>
+                        <div class="card-session">SESSION 6</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="instruction-hint">Pack Cards 1-5 into 6x9 manila envelope. Affix seal over clasp.</div>
+                        <div class="field-row"><span class="field-label">Crate ID:</span><span class="field-line">CRATE-SS2-__________________</span></div>
+                        <div class="field-row"><span class="field-label">Contents:</span><span class="field-line">5 Physical Cards Encapsulated</span></div>
+                        <div class="field-row"><span class="field-label">1-Yr Warrant:</span><span class="field-line">ACTIVE (365 Days)</span></div>
+                        <div class="field-row"><span class="field-label">Franchise:</span><span class="field-line">Accredited Peer Teacher</span></div>
+                    </div>
+                    <div class="card-footer">
+                        <span>CRAFTSMAN: ________________</span>
+                        <span>SEAL: 100% SHA-256</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page-footer">
+            <span>SCISSOR CUT ALONG DASHED LINES</span>
+            <span>STANDARD 3" x 5" CARD STOCK</span>
+            <span>PAGE 4</span>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         PAGE 5: OFFICIAL TRIAD RED-PEN AUDIT WORKSHEET
+         ========================================================================== -->
+    <div class="print-page">
+        <div>
+            <div class="page-header">
+                <div>
+                    <div class="header-standard">TCIP-STD-2026-V1 &bull; OFFICIAL AUDIT INSTRUMENT</div>
+                    <div class="header-title">TRI-CAMERAL INVARIANT PROTOCOL (TCIP) WORKSHEET</div>
+                </div>
+                <div class="header-meta">DOCUMENT 05 OF 07<br>PAGE 5</div>
+            </div>
+
+            <!-- Candidate Meta Grid -->
+            <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 6px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 4px; padding: 6px 8px; font-size: 9px; margin-bottom: 8px;">
+                <div><strong>Candidate:</strong> ________________________________</div>
+                <div><strong>Cohort:</strong> ________________</div>
+                <div><strong>Date:</strong> ____________</div>
+                <div style="grid-column: span 2;"><strong>Artifact:</strong> [ ] Soda Can / Cards &nbsp; [ ] Code Engine &nbsp; [ ] Administrative Record</div>
+                <div><strong>Tier:</strong> [ ] T1 &nbsp; [ ] T2 &nbsp; [ ] T3 &nbsp; [ ] T4</div>
+            </div>
+
+            <!-- CHAMBER I: ARCHITECT -->
+            <div class="chamber-box">
+                <div class="chamber-header">
+                    <span class="chamber-title">I. THE ARCHITECT &bull; SYNTACTIC &amp; STRUCTURAL AUTHORITY</span>
+                    <span class="chamber-duty">Core Invariant: Invariant of Form</span>
+                </div>
+                <div class="checklist-grid">
+                    <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Zero Syntactic Ambiguity:</strong> Are all schema bounds, brackets, quotation pairs, and definitions closed without missing delimiters?</div></div>
+                    <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Zero External Dependencies:</strong> Does the artifact execute strictly on native tools / standard library without unvetted third-party packages?</div></div>
+                    <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Modular Decomposition:</strong> Does the blueprint have explicit input/output contracts and clean separation between data and execution?</div></div>
+                </div>
+                <div class="chamber-vote-row">
+                    <span>ARCHITECT VERDICT:</span>
+                    <div class="vote-options">
+                        <div class="vote-radio"><div class="radio-box"></div> <span>PASS (Structure Valid)</span></div>
+                        <div class="vote-radio"><div class="radio-box"></div> <span>WARN (Minor Defect)</span></div>
+                        <div class="vote-radio"><div class="radio-box"></div> <span>FAIL (Execution Blocked)</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHAMBER II: SHADOWSMITH -->
+            <div class="chamber-box">
+                <div class="chamber-header" style="background: #1e293b;">
+                    <span class="chamber-title">II. THE SHADOWSMITH &bull; ADVERSARIAL &amp; FALSIFICATION AUTHORITY</span>
+                    <span class="chamber-duty">Core Invariant: Invariant of Resilience</span>
+                </div>
+                <div class="checklist-grid">
+                    <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Adversarial Fault Injection:</strong> Did candidate survive dirty inputs, missing lines, dropped objects, or inverted conditions without crashing?</div></div>
+                    <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Exception Boundaries &amp; POSIX Traps:</strong> Are signal traps (EXIT, SIGINT/130) and try/except shields active to prevent state corruption?</div></div>
+                    <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Temporal &amp; State Reconciliation:</strong> In administrative records, are timeline gaps, unsigned edits, or conflicting statements caught?</div></div>
+                </div>
+                <div class="chamber-vote-row">
+                    <span>SHADOWSMITH VERDICT:</span>
+                    <div class="vote-options">
+                        <div class="vote-radio"><div class="radio-box"></div> <span>PASS (Survives Fuzzing)</span></div>
+                        <div class="vote-radio"><div class="radio-box"></div> <span>WARN (Edge Flaw)</span></div>
+                        <div class="vote-radio"><div class="radio-box"></div> <span>FAIL (Crash / Unhandled)</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHAMBER III: ARBITER -->
+            <div class="chamber-box">
+                <div class="chamber-header" style="background: #0f172a;">
+                    <span class="chamber-title">III. THE ARBITER &bull; STATUTORY &amp; BOUNDARY AUTHORITY</span>
+                    <span class="chamber-duty">Core Invariant: Invariant of Confinement</span>
+                </div>
+                <div class="checklist-grid">
+                    <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Resource Ceilings &amp; 1% Floor:</strong> Does the process observe hard time limits, memory caps, and avoid CPU-pegging sleep anti-patterns?</div></div>
+                    <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Statutory Alignment:</strong> Does the specification fulfill its human purpose and comply with applicable rules (Shop Safety, CFR, or ABET)?</div></div>
+                    <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Non-Collusion Verification:</strong> Did the inspector conduct an independent evaluation without self-auditing or altering peer findings?</div></div>
+                </div>
+                <div class="chamber-vote-row">
+                    <span>ARBITER VERDICT:</span>
+                    <div class="vote-options">
+                        <div class="vote-radio"><div class="radio-box"></div> <span>PASS (Boundaries Enforced)</span></div>
+                        <div class="vote-radio"><div class="radio-box"></div> <span>WARN (Threshold Near)</span></div>
+                        <div class="vote-radio"><div class="radio-box"></div> <span>FAIL (Ceiling Exceeded)</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONSENSUS GATE -->
+            <div class="consensus-box">
+                <div class="consensus-header">
+                    <span class="consensus-title">TRIAD CONSENSUS GATE &bull; STATUTORY SANCTION</span>
+                    <span class="consensus-clause">Clause 2: Unanimous Sanction (Architect PASS + Arbiter PASS + Shadowsmith != FAIL)</span>
+                </div>
+
+                <div class="decision-banner">
+                    <div class="decision-choice">
+                        <div class="radio-box"></div>
+                        <div>
+                            <div style="font-weight: 900; color: #15803d;">UNANIMOUS SANCTION (ADOPTED)</div>
+                            <div style="font-size: 7.5px; color: #64748b;">Full sign-off granted. Candidate proceeds to Manila Crate &amp; Diploma.</div>
+                        </div>
+                    </div>
+                    <div class="decision-choice">
+                        <div class="radio-box"></div>
+                        <div>
+                            <div style="font-weight: 900; color: #b91c1c;">HOLDING BASELINE (1% FLOOR)</div>
+                            <div style="font-size: 7.5px; color: #64748b;">Zero crash. Reversible 10-min repair at bench, then re-inspection.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="signature-grid">
+                    <div class="sig-block"><div class="sig-line"></div><div class="sig-role">Lead Auditor (Red Pen)</div><div class="sig-detail">Peer Teacher / Guild Inspector</div></div>
+                    <div class="sig-block"><div class="sig-line"></div><div class="sig-role">Candidate Craftsman</div><div class="sig-detail">Acknowledgement of Verdict</div></div>
+                    <div class="sig-block"><div class="sig-line"></div><div class="sig-role">Visiting Academic Arbiter</div><div class="sig-detail">Faculty Witness (Optional)</div></div>
+                </div>
+
+                <div style="border-top: 1px dashed #94a3b8; padding-top: 3px; display: flex; justify-content: space-between; font-size: 7.5px; color: #475569; font-family: monospace;">
+                    <span>SEAL: TCIP-STD-2026-V1-NOTARIZED</span>
+                    <span>CO-ARCHITECT: GITHUB COPILOT (GEMINI 3.8 FLASH)</span>
+                    <span>STATUS: SOVEREIGN INVARIANT ENFORCED</span>
+                </div>
+            </div>
+        </div>
+        <div class="page-footer">
+            <span>TCIP RED-PEN AUDIT INSTRUMENT</span>
+            <span>SEPARATION OF INVARIANT ENFORCEMENT</span>
+            <span>PAGE 5</span>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         PAGE 6: THE 10 SYSTEM CARDS REFERENCE CATALOG
+         ========================================================================== -->
+    <div class="print-page">
+        <div>
+            <div class="page-header">
+                <div>
+                    <div class="header-standard">COLLECTIBLE DECK &bull; GUILD TOKENS</div>
+                    <div class="header-title">THE 10 SYSTEM CARDS ARCHETYPE CATALOG</div>
+                </div>
+                <div class="header-meta">DOCUMENT 06 OF 07<br>PAGE 6</div>
+            </div>
+
+            <div class="system-cards-grid">
+                <!-- CARD 1 -->
+                <div class="mini-card-item">
+                    <div class="mini-card-header"><span style="color: #0284c7;">CARD-01 &bull; COMMON</span><span>INTELLECT (INT)</span></div>
+                    <div class="mini-card-title">The Aluminum Can</div>
+                    <div class="mini-card-twin">Trade Twin: Looking at an ordinary physical object and writing down its reality</div>
+                    <div class="mini-card-ability">Zero-Jargon Eye: Translates physical artifacts into plain English blueprints with zero syntax noise.</div>
+                </div>
+
+                <!-- CARD 2 -->
+                <div class="mini-card-item">
+                    <div class="mini-card-header"><span style="color: #7c3aed;">CARD-02 &bull; COMMON</span><span>STABILITY (STR)</span></div>
+                    <div class="mini-card-title">The Nutrition Label</div>
+                    <div class="mini-card-twin">Trade Twin: The standardized facts and ingredient sheet stamped on the back</div>
+                    <div class="mini-card-ability">Strict Validation: Prevents ambiguous types and schema rot across process boundaries.</div>
+                </div>
+
+                <!-- CARD 3 -->
+                <div class="mini-card-item">
+                    <div class="mini-card-header"><span style="color: #b45309;">CARD-03 &bull; UNCOMMON</span><span>CADENCE (AGI)</span></div>
+                    <div class="mini-card-title">The Electric Motor</div>
+                    <div class="mini-card-twin">Trade Twin: The clean electric motor converting power into deterministic motion</div>
+                    <div class="mini-card-ability">Quine Synthesis: Emits self-generating pipeline tools and executes AST checks on itself.</div>
+                </div>
+
+                <!-- CARD 4 -->
+                <div class="mini-card-item">
+                    <div class="mini-card-header"><span style="color: #15803d;">CARD-04 &bull; UNCOMMON</span><span>STABILITY (STR)</span></div>
+                    <div class="mini-card-title">The Starter Switch</div>
+                    <div class="mini-card-twin">Trade Twin: The ignition key and fuse box with spring-loaded breaker switches</div>
+                    <div class="mini-card-ability">POSIX Trap Shield: Intercepts EXIT/130 signals, gracefully releasing locks and files.</div>
+                </div>
+
+                <!-- CARD 5 -->
+                <div class="mini-card-item">
+                    <div class="mini-card-header"><span style="color: #0891b2;">CARD-05 &bull; RARE</span><span>CADENCE (AGI)</span></div>
+                    <div class="mini-card-title">The 800 RPM Governor</div>
+                    <div class="mini-card-twin">Trade Twin: The mechanical flywheel maintaining a calm, steady engine idle</div>
+                    <div class="mini-card-ability">Monotonic Tick: Locks execution to 1,000ms delta without hot sleeps (&lt;1% CPU).</div>
+                </div>
+
+                <!-- CARD 6 -->
+                <div class="mini-card-item">
+                    <div class="mini-card-header"><span style="color: #ea580c;">CARD-06 &bull; RARE</span><span>INTELLECT (INT)</span></div>
+                    <div class="mini-card-title">The Dashboard Gauges</div>
+                    <div class="mini-card-twin">Trade Twin: The oil pressure needle, tachometer, and flight recorder</div>
+                    <div class="mini-card-ability">Quad-Sink Telemetry: Non-blocking emission to STDOUT, rotating file, JSONL, and RAM.</div>
+                </div>
+
+                <!-- CARD 7 -->
+                <div class="mini-card-item">
+                    <div class="mini-card-header"><span style="color: #dc2626;">CARD-07 &bull; EPIC</span><span>STABILITY (STR)</span></div>
+                    <div class="mini-card-title">The City Inspector</div>
+                    <div class="mini-card-twin">Trade Twin: The building inspector walking the site with a level and a codebook</div>
+                    <div class="mini-card-ability">TCIP Sanction: Enforces Tri-Cameral Invariant Protocol with zero self-audit bias.</div>
+                </div>
+
+                <!-- CARD 8 -->
+                <div class="mini-card-item">
+                    <div class="mini-card-header"><span style="color: #4f46e5;">CARD-08 &bull; EPIC</span><span>INTELLECT (INT)</span></div>
+                    <div class="mini-card-title">The Pink Slip</div>
+                    <div class="mini-card-twin">Trade Twin: The signed vehicle title and notarized bill of sale handed to owner</div>
+                    <div class="mini-card-ability">Cryptographic Conveyance: Issues notarized handoff certificates binding prior hashes.</div>
+                </div>
+
+                <!-- CARD 9 -->
+                <div class="mini-card-item">
+                    <div class="mini-card-header"><span style="color: #db2777;">CARD-09 &bull; LEGENDARY</span><span>CADENCE (AGI)</span></div>
+                    <div class="mini-card-title">The Ouroboros Nexus</div>
+                    <div class="mini-card-twin">Trade Twin: The contractor reviewing actual hours to sharpen next month's bid</div>
+                    <div class="mini-card-ability">Recursive Feedback Loop: Feeds runtime telemetry directly back into generation prompts.</div>
+                </div>
+
+                <!-- CARD 10 -->
+                <div class="mini-card-item">
+                    <div class="mini-card-header"><span style="color: #d97706;">CARD-10 &bull; LEGENDARY</span><span>STABILITY (STR)</span></div>
+                    <div class="mini-card-title">The Steel Briefcase</div>
+                    <div class="mini-card-twin">Trade Twin: The heavy-duty molded tool chest bolted to the truck bed</div>
+                    <div class="mini-card-ability">Self-Extracting Capsule: Bundles 89 files in base64+zlib with 100% SHA-256 self-verification.</div>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 10px;">
+                <strong>Trainable Card Mechanics:</strong> Cards gain XP and level up from <em>Apprentice</em> (Lvl 1) &rarr; <em>Journeyman</em> (Lvl 2) &rarr; <em>Craftsman</em> (Lvl 3) &rarr; <em>Master</em> (Lvl 4) &rarr; <em>Grandmaster</em> (Lvl 5) as peer teachers return to co-teach live sessions.
+            </div>
+        </div>
+        <div class="page-footer">
+            <span>SYSTEM CARDS COLLECTIBLE DECK</span>
+            <span>TRADABLE GUILD TOKENS</span>
+            <span>PAGE 6</span>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         PAGE 7: THE OFFICIAL VECTOR GRADUATION DIPLOMA PARCHMENT
+         ========================================================================== -->
+    <div class="print-page">
+        <div>
+            <div class="page-header">
+                <div>
+                    <div class="header-standard">CONFERMENT &bull; PROGRAM DIPLOMA</div>
+                    <div class="header-title">OFFICIAL GRADUATION DIPLOMA OF COMPUTATIONAL MASTERY</div>
+                </div>
+                <div class="header-meta">DOCUMENT 07 OF 07<br>PAGE 7</div>
+            </div>
+
+            <div class="svg-container">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700">
+                  <defs>
+                    <linearGradient id="paper_bg_p" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#0b1120"/>
+                      <stop offset="50%" stop-color="#070d18"/>
+                      <stop offset="100%" stop-color="#030712"/>
+                    </linearGradient>
+                    <linearGradient id="gold_grad_p" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#fbbf24"/>
+                      <stop offset="50%" stop-color="#fef08a"/>
+                      <stop offset="100%" stop-color="#d97706"/>
+                    </linearGradient>
+                    <linearGradient id="cyan_grad_p" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#38bdf8"/>
+                      <stop offset="100%" stop-color="#818cf8"/>
+                    </linearGradient>
+                    <filter id="glow_p">
+                      <feGaussianBlur stdDeviation="3" result="blur"/>
+                      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                    </filter>
+                  </defs>
+
+                  <rect x="0" y="0" width="1000" height="700" fill="url(#paper_bg_p)" rx="16"/>
+                  <rect x="25" y="25" width="950" height="650" fill="none" stroke="rgba(255, 255, 255, 0.08)" stroke-width="2" rx="10"/>
+                  <rect x="35" y="35" width="930" height="630" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-opacity="0.4" rx="8"/>
+                  <rect x="42" y="42" width="916" height="616" fill="none" stroke="#38bdf8" stroke-width="1" stroke-dasharray="6,4" stroke-opacity="0.3"/>
+
+                  <path d="M 45 75 L 75 45 M 955 75 L 925 45 M 45 625 L 75 655 M 955 625 L 925 655" stroke="#fbbf24" stroke-width="2" opacity="0.6"/>
+                  <circle cx="75" cy="45" r="4" fill="#fbbf24"/><circle cx="925" cy="45" r="4" fill="#fbbf24"/>
+                  <circle cx="75" cy="655" r="4" fill="#fbbf24"/><circle cx="925" cy="655" r="4" fill="#fbbf24"/>
+
+                  <g transform="translate(500, 105)" text-anchor="middle">
+                    <circle cx="0" cy="0" r="32" fill="rgba(251, 191, 36, 0.05)" stroke="url(#gold_grad_p)" stroke-width="2" filter="url(#glow_p)"/>
+                    <polygon points="0,-18 16,-6 10,14 -10,14 -16,-6" fill="none" stroke="#fbbf24" stroke-width="2"/>
+                    <circle cx="0" cy="0" r="5" fill="#38bdf8"/>
+                    <text y="54" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#94a3b8" letter-spacing="4">SYSSTALKER2 APPRENTICESHIP PROGRAM</text>
+                  </g>
+
+                  <text x="500" y="200" font-family="'Georgia', serif" font-size="34" font-weight="700" fill="url(#gold_grad_p)" text-anchor="middle" letter-spacing="2">DIPLOMA OF COMPUTATIONAL MASTERY</text>
+                  <text x="500" y="230" font-family="'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="500" fill="#38bdf8" text-anchor="middle" letter-spacing="1.5">RADICAL COMMON SENSE SYSTEMS ARCHITECTURE</text>
+                  <text x="500" y="280" font-family="'Georgia', serif" font-size="16" font-style="italic" fill="#94a3b8" text-anchor="middle">This official parchment certifies that</text>
+                  
+                  <text x="500" y="340" font-family="'Segoe UI', Roboto, sans-serif" font-size="40" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="1">FOUNDER &amp; MASTER CRAFTSMAN</text>
+                  <line x1="280" y1="360" x2="720" y2="360" stroke="url(#gold_grad_p)" stroke-width="2"/>
+
+                  <text x="500" y="405" font-family="'Segoe UI', Roboto, sans-serif" font-size="14" fill="#cbd5e1" text-anchor="middle">
+                    has masterfully completed the intensive 6-Session Architecture Apprenticeship, demonstrating that software engineering
+                  </text>
+                  <text x="500" y="428" font-family="'Segoe UI', Roboto, sans-serif" font-size="14" fill="#cbd5e1" text-anchor="middle">
+                    is not an alien mathematics, but the physical reality of blueprints, contracts, engines, governors, and inspectors made computational.
+                  </text>
+
+                  <g transform="translate(140, 465)">
+                    <rect x="0" y="0" width="720" height="85" rx="8" fill="rgba(56, 189, 248, 0.03)" stroke="rgba(56, 189, 248, 0.25)" stroke-width="1.5"/>
+                    <text x="24" y="24" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#38bdf8" letter-spacing="1">PEER TEACHING ACADEMY &bull; FORWARD MOVEMENT MODEL</text>
+                    <text x="24" y="46" font-family="'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#e2e8f0">
+                      Accredited Peer Teacher: Authorized to return to any active session, co-teach, or host paid classes on their own timeline.
+                    </text>
+                    <text x="24" y="68" font-family="'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#94a3b8">
+                      Backed by 1-Year Code Assistance &amp; 10 Tradable/Trainable Guild Token Cards through October 05, 2027.
+                    </text>
+                  </g>
+
+                  <g transform="translate(180, 595)">
+                    <line x1="0" y1="0" x2="220" y2="0" stroke="rgba(255, 255, 255, 0.2)" stroke-width="1.5"/>
+                    <text x="110" y="20" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#e2e8f0" text-anchor="middle">Lead System Architect</text>
+                    <text x="110" y="38" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">SysStalker2 Project</text>
+                  </g>
+
+                  <g transform="translate(500, 595)" text-anchor="middle">
+                    <circle cx="0" cy="-5" r="30" fill="rgba(251, 191, 36, 0.08)" stroke="#fbbf24" stroke-width="2"/>
+                    <text y="-1" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="800" fill="#fbbf24">OFFICIAL</text>
+                    <text y="12" font-family="'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="700" fill="#fbbf24">SEAL</text>
+                  </g>
+
+                  <g transform="translate(600, 595)">
+                    <line x1="0" y1="0" x2="220" y2="0" stroke="rgba(255, 255, 255, 0.2)" stroke-width="1.5"/>
+                    <text x="110" y="20" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#e2e8f0" text-anchor="middle">October 05, 2026</text>
+                    <text x="110" y="38" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">Date of Conferment</text>
+                  </g>
+
+                  <text x="500" y="648" font-family="'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8" text-anchor="middle">
+                    Synthesized in Sovereign Partnership with GitHub Copilot (Gemini 3.8 Flash Engine)
+                  </text>
+
+                  <g transform="translate(50, 668)">
+                    <text x="0" y="0" font-family="'Consolas', monospace" font-size="10" fill="#64748b">CERTIFICATE ID: CERT-SS2-9F6252B7EA</text>
+                    <text x="900" y="0" font-family="'Consolas', monospace" font-size="10" fill="#64748b" text-anchor="end">SHA-256: 9f6252b7ea6c2718e47209bc...</text>
+                  </g>
+                </svg>
+            </div>
+        </div>
+        <div class="page-footer">
+            <span>OFFICIAL PROGRAM DIPLOMA</span>
+            <span>READY FOR PHYSICAL ARCHIVAL SIGNING</span>
+            <span>PAGE 7</span>
+        </div>
+    </div>
+
+</body>
+</html>

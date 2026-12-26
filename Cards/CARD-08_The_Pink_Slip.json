@@ -1,0 +1,32 @@
+{
+  "id": "CARD-08",
+  "name": "The Pink Slip",
+  "category": "CONVEYANCE",
+  "milestone": "HandoffTheHANDOFF",
+  "trade_twin": "The signed vehicle title and notarized bill of sale handed to the new owner",
+  "tagline": "Clean turnover with proof of title and zero loose bolts.",
+  "ability": "Cryptographic Conveyance: Issues notarized master handoff certificates binding all prior hashes.",
+  "rarity": "EPIC",
+  "color_primary": "#6366f1",
+  "color_accent": "#4f46e5",
+  "owner": "Founder & Master Craftsman",
+  "cert_id": "CERT-SS2-DEFAULT",
+  "mint_date": "2026-10-29T17:30:16.087798+00:00",
+  "level": 1,
+  "xp": 0,
+  "stats": {
+    "str": 20,
+    "agi": 20,
+    "int": 28
+  },
+  "training_history": [],
+  "lineage": [
+    {
+      "action": "MINT",
+      "timestamp": "2026-10-29T17:30:16.087798+00:00",
+      "owner": "Founder & Master Craftsman",
+      "note": "Initial issue at Apprenticeship Graduation under CERT-SS2-DEFAULT"
+    }
+  ],
+  "hash": "2509dfc9384ea1c4c142e94b7f7cf176080ee647162d0f6fac6805b2509d4dd7"
+}
