@@ -5,10 +5,10 @@ The Zero-Configuration Packager and Self-Extracting Distribution Engine.
 
 Compresses the entire 8-folder recursive suite into a single, portable,
 zero-external-dependency self-extracting runtime:
-  - MarkDowns/
-  - Jsons/
-  - Pythons/
-  - Bashs/
+  - Markdown/
+  - JSONs/
+  - Python/
+  - Bash/
   - Loops/
   - Logs/
   - Audits/
@@ -57,10 +57,10 @@ EXIT_INTERRUPTED = 130
 
 class SuitePacker:
     TARGET_FOLDERS = [
-        "MarkDowns",
-        "Jsons",
-        "Pythons",
-        "Bashs",
+        "Markdown",
+        "JSONs",
+        "Python",
+        "Bash",
         "Loops",
         "Logs",
         "Audits",
@@ -70,9 +70,9 @@ class SuitePacker:
         "Classrooms",
     ]
 
-    def __init__(self, desktop_dir: Path):
-        self.desktop_dir = desktop_dir
-        self.packs_dir = desktop_dir / "Packs"
+    def __init__(self, repo_root: Path):
+        self.repo_root = repo_root
+        self.packs_dir = repo_root / "Packs"
         self.packs_dir.mkdir(parents=True, exist_ok=True)
 
     def pack(self) -> Path:
@@ -85,7 +85,7 @@ class SuitePacker:
 
         with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
             for folder in self.TARGET_FOLDERS:
-                target_dir = self.desktop_dir / folder
+                target_dir = self.repo_root / folder
                 if not target_dir.exists():
                     continue
 
@@ -96,7 +96,7 @@ class SuitePacker:
                         if full_path.suffix in (".pyc",) or "__pycache__" in str(full_path):
                             continue
 
-                        rel_path = full_path.relative_to(self.desktop_dir)
+                        rel_path = full_path.relative_to(self.repo_root)
                         arcname = str(rel_path).replace("\\", "/")
 
                         # Compute digest
@@ -192,7 +192,7 @@ def main():
         handoff_script = dest / "Handoffs" / "HandoffTheHANDOFF.py"
         if handoff_script.exists():
             print("\\n[RUNNER] Launching Master Handoff Conductor in unpacked workspace...")
-            proc = subprocess.run([sys.executable, str(handoff_script), "--desktop", str(dest)])
+            proc = subprocess.run([sys.executable, str(handoff_script), "--repo-root", str(dest)])
             sys.exit(proc.returncode)
 
     sys.exit(0)
@@ -216,15 +216,15 @@ def main():
     parser = argparse.ArgumentParser(
         description="PackThePACK: Zero-dependency ecosystem packager and self-extracting deliverable builder."
     )
-    parser.add_argument("--desktop", type=str, help="Desktop path (auto-detected if omitted)")
+    parser.add_argument("--repo-root", type=str, help="Repository root path (auto-detected if omitted)")
 
     args = parser.parse_args()
-    if args.desktop:
-        desktop_dir = Path(args.desktop)
+    if args.repo_root:
+        repo_root = Path(args.repo_root)
     else:
-        desktop_dir = Path(__file__).resolve().parent.parent
+        repo_root = Path(__file__).resolve().parent.parent
 
-    packer = SuitePacker(desktop_dir)
+    packer = SuitePacker(repo_root)
     packer.pack()
 
 

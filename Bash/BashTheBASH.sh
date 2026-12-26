@@ -49,10 +49,10 @@ readonly EXIT_INTERRUPTED=130
 
 # Canonical workspace paths
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DESKTOP_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
-PYTHON_ENGINE="${DESKTOP_DIR}/Pythons/PythonThePYTHON.py"
-JSON_CONTRACT="${DESKTOP_DIR}/Jsons/JsonTheJSON.json"
-LOG_DIR="${DESKTOP_DIR}/Logs"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+PYTHON_ENGINE="${REPO_ROOT}/Python/PythonThePYTHON.py"
+JSON_CONTRACT="${REPO_ROOT}/JSONs/JsonTheJSON.json"
+LOG_DIR="${REPO_ROOT}/Logs"
 
 # ------------------------------------------------------------------------------
 # Logging & Console Output
@@ -102,7 +102,7 @@ audit_environment() {
     # Locate Python interpreter (prioritizing virtualenv and user-installed Python over Windows Store shims)
     PYTHON_BIN=""
     local candidates=(
-        "${DESKTOP_DIR}/../StalkerTools/SysStalker2_Enterprise/.venv/Scripts/python.exe"
+        "${REPO_ROOT}/../StalkerTools/SysStalker2_Enterprise/.venv/Scripts/python.exe"
         "/c/StalkerTools/SysStalker2_Enterprise/.venv/Scripts/python.exe"
         "/c/Users/tatto/AppData/Local/Programs/Python/Python312/python.exe"
         "python3"

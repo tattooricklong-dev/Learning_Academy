@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
   "workspace_root": "B:\\Active_Workspace\\Learning_Academy",
-  "generated_at_utc": "2026-12-26T16:00:00.298859+00:00",
+  "generated_at_utc": "2026-12-26T16:59:58.357027+00:00",
   "stdlib_only": true,
-  "file_count": 73,
+  "file_count": 75,
   "files": [
     {
       "path": "ACADEMIC_FACULTY_TRANSLATION_BRIDGE.md",
@@ -62,8 +62,8 @@
     },
     {
       "path": "Bash/BashTheBASH.sh",
-      "size_bytes": 8436,
-      "sha256": "1695a598709afa36727537f5d01a93f48a6a542b7920a48940406e0d446bdf89"
+      "size_bytes": 8687,
+      "sha256": "29b058ac51eb628cbdf328dc1cc64448da49efef97031ce3d45c446c2804d9ab"
     },
     {
       "path": "Cards/CARD-01_The_Aluminum_Can.json",
@@ -222,8 +222,8 @@
     },
     {
       "path": "Handoffs/HandoffTheHANDOFF.py",
-      "size_bytes": 11867,
-      "sha256": "37ffbcf061eff46c61b08aa3adfd24f818ae7e3fba216d2e7355140bfa446a9c"
+      "size_bytes": 11836,
+      "sha256": "8e988ebeb073af554ca4a118341e56c24b08cff4703bb09920000593cdd50165"
     },
     {
       "path": "Handoffs/MASTER_HANDOFF_CERTIFICATE.json",
@@ -286,9 +286,14 @@
       "sha256": "1e087e74e84d39fb2a7c4c6ef99343314fb08657072da9519e7f3d2157a08274"
     },
     {
+      "path": "paceLearning_Academy'",
+      "size_bytes": 5519,
+      "sha256": "322a9884447ff5ef9f26ab4a7206b04b94fc37405e30e1b0b1d8dd1df59b339c"
+    },
+    {
       "path": "Packs/PackThePACK.py",
-      "size_bytes": 8107,
-      "sha256": "15bd777b94684f333faa87b0747dd4c7ba772eeff23d95d9ddd5aa61face665a"
+      "size_bytes": 8099,
+      "sha256": "a2e04a37ab47ef92947edcd37ee1f153ac0f2697989da8bdef6f9eb8d646042e"
     },
     {
       "path": "Python/generate_manifest.py",
@@ -304,6 +309,11 @@
       "path": "Python/synthesized_pipeline.py",
       "size_bytes": 2636,
       "sha256": "9c287bec4cc3c03c2c1d493a0b7f5548afb9fc31f70f7e4515bfb600092a0a44"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 437,
+      "sha256": "126a3cc787856effaa9bf729007b251422097520d3a33407f0110e26fd512ce7"
     },
     {
       "path": "SUCCESSION_CURRICULUM.md",

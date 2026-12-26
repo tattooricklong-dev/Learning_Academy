@@ -84,19 +84,19 @@ class HandoffCertificate:
 # ============================================================================
 
 class MasterHandoffConductor:
-    def __init__(self, desktop_dir: Path):
-        self.desktop_dir = desktop_dir
+    def __init__(self, repo_root: Path):
+        self.repo_root = repo_root
         self.python_bin = sys.executable
 
         self.manifest: Dict[str, ChainArtifact] = {
-            "Markdown": ChainArtifact("MarkdownTheMARKDOWN.md", "M1_Intent", desktop_dir / "MarkDowns" / "MarkdownTheMARKDOWN.md"),
-            "JsonSpec": ChainArtifact("JsonTheJSON.json", "M2_Contract", desktop_dir / "Jsons" / "JsonTheJSON.json"),
-            "JsonSchema": ChainArtifact("JsonTheJSON.schema.json", "M2_Schema", desktop_dir / "Jsons" / "JsonTheJSON.schema.json"),
-            "PythonEngine": ChainArtifact("PythonThePYTHON.py", "M3_Engine", desktop_dir / "Pythons" / "PythonThePYTHON.py"),
-            "BashOrchestrator": ChainArtifact("BashTheBASH.sh", "M4_Bootstrap", desktop_dir / "Bashs" / "BashTheBASH.sh"),
-            "LoopSupervisor": ChainArtifact("LoopTheLOOP.py", "M5_Cadence", desktop_dir / "Loops" / "LoopTheLOOP.py"),
-            "LogTelemetry": ChainArtifact("LogTheLOG.py", "M6_Telemetry", desktop_dir / "Logs" / "LogTheLOG.py"),
-            "AuditGovernance": ChainArtifact("AuditTheAUDIT.py", "M7_Governance", desktop_dir / "Audits" / "AuditTheAUDIT.py"),
+            "Markdown": ChainArtifact("MarkdownTheMARKDOWN.md", "M1_Intent", repo_root / "Markdown" / "MarkdownTheMARKDOWN.md"),
+            "JsonSpec": ChainArtifact("JsonTheJSON.json", "M2_Contract", repo_root / "JSONs" / "JsonTheJSON.json"),
+            "JsonSchema": ChainArtifact("JsonTheJSON.schema.json", "M2_Schema", repo_root / "JSONs" / "JsonTheJSON.schema.json"),
+            "PythonEngine": ChainArtifact("PythonThePYTHON.py", "M3_Engine", repo_root / "Python" / "PythonThePYTHON.py"),
+            "BashOrchestrator": ChainArtifact("BashTheBASH.sh", "M4_Bootstrap", repo_root / "Bash" / "BashTheBASH.sh"),
+            "LoopSupervisor": ChainArtifact("LoopTheLOOP.py", "M5_Cadence", repo_root / "Loops" / "LoopTheLOOP.py"),
+            "LogTelemetry": ChainArtifact("LogTheLOG.py", "M6_Telemetry", repo_root / "Logs" / "LogTheLOG.py"),
+            "AuditGovernance": ChainArtifact("AuditTheAUDIT.py", "M7_Governance", repo_root / "Audits" / "AuditTheAUDIT.py"),
         }
 
     def stage_1_audit_manifest(self) -> bool:
@@ -163,7 +163,7 @@ class MasterHandoffConductor:
     def stage_5_emit_telemetry_receipt(self, details: Dict[str, Any]) -> None:
         print("\n[HANDOFF: STEP 5] Recording Handoff Telemetry into LogTheLOG 4-Sink Engine...")
         log_script = self.manifest["LogTelemetry"].expected_path
-        log_dir = self.desktop_dir / "Logs"
+        log_dir = self.repo_root / "Logs"
 
         code = f"""
 import sys
@@ -190,7 +190,7 @@ engine.emit(
         start_time: float,
     ) -> Path:
         print("\n[HANDOFF: STEP 6] Generating Master Handoff Certificate...")
-        handoff_dir = self.desktop_dir / "Handoffs"
+        handoff_dir = self.repo_root / "Handoffs"
         handoff_dir.mkdir(parents=True, exist_ok=True)
         cert_path = handoff_dir / "MASTER_HANDOFF_CERTIFICATE.json"
 
@@ -274,15 +274,15 @@ def main():
     parser = argparse.ArgumentParser(
         description="HandoffTheHANDOFF: Master relay and final certification runner."
     )
-    parser.add_argument("--desktop", type=str, help="Path to Desktop directory (auto-detected if omitted).")
+    parser.add_argument("--repo-root", type=str, help="Path to repository root (auto-detected if omitted).")
 
     args = parser.parse_args()
-    if args.desktop:
-        desktop_dir = Path(args.desktop)
+    if args.repo_root:
+        repo_root = Path(args.repo_root)
     else:
-        desktop_dir = Path(__file__).resolve().parent.parent
+        repo_root = Path(__file__).resolve().parent.parent
 
-    conductor = MasterHandoffConductor(desktop_dir)
+    conductor = MasterHandoffConductor(repo_root)
     sys.exit(conductor.run_master_cycle())
 
 
