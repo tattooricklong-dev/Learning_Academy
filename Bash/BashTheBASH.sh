@@ -102,8 +102,6 @@ audit_environment() {
     # Locate Python interpreter (prioritizing virtualenv and user-installed Python over Windows Store shims)
     PYTHON_BIN=""
     local candidates=(
-        "${REPO_ROOT}/../StalkerTools/SysStalker2_Enterprise/.venv/Scripts/python.exe"
-        "/c/StalkerTools/SysStalker2_Enterprise/.venv/Scripts/python.exe"
         "/c/Users/tatto/AppData/Local/Programs/Python/Python312/python.exe"
         "python3"
         "python"

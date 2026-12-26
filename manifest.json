@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
   "workspace_root": "B:\\Active_Workspace\\Learning_Academy",
-  "generated_at_utc": "2026-12-26T16:59:58.357027+00:00",
+  "generated_at_utc": "2026-12-26T17:09:39.670447+00:00",
   "stdlib_only": true,
-  "file_count": 75,
+  "file_count": 74,
   "files": [
     {
       "path": "ACADEMIC_FACULTY_TRANSLATION_BRIDGE.md",
@@ -62,8 +62,8 @@
     },
     {
       "path": "Bash/BashTheBASH.sh",
-      "size_bytes": 8687,
-      "sha256": "29b058ac51eb628cbdf328dc1cc64448da49efef97031ce3d45c446c2804d9ab"
+      "size_bytes": 8524,
+      "sha256": "4b46328ffb09e7c009150b238f7c300322469fbade768fc85f174b61052db128"
     },
     {
       "path": "Cards/CARD-01_The_Aluminum_Can.json",
@@ -284,11 +284,6 @@
       "path": "Nexus/NexusTheNEXUS.py",
       "size_bytes": 9536,
       "sha256": "1e087e74e84d39fb2a7c4c6ef99343314fb08657072da9519e7f3d2157a08274"
-    },
-    {
-      "path": "paceLearning_Academy'",
-      "size_bytes": 5519,
-      "sha256": "322a9884447ff5ef9f26ab4a7206b04b94fc37405e30e1b0b1d8dd1df59b339c"
     },
     {
       "path": "Packs/PackThePACK.py",
